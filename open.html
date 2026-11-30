@@ -3,58 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    
+
     <!-- SEO & METADATA -->
     <title>Odia Bhasa App | ଓଡ଼ିଆ ଭାଷା</title>
-    <meta name="description" content="The complete app to learn and master the Odia language.">
-    <meta name="keywords" content="learn odia, odia language app, odia alphabet, odia barnabodha">
+    <meta name="description" content="ଆମ ଭାଷା, ଆମ ପରିଚୟ | ଓଡ଼ିଆ ଶିଖିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍">
+    <meta name="keywords" content="learn odia, odia language app, odia alphabet, odia barnabodha, ଓଡ଼ିଆ ଭାଷା">
     <meta name="author" content="Sandeep Biswal G">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f7f9fc">
 
     <!-- OPEN GRAPH -->
-    <meta property="og:title" content="Odia Bhasa - The Complete Odia Learning App">
-    <meta property="og:description" content="Learn Odia letters, numbers, and read classic literature.">
+    <meta property="og:title" content="ଓଡ଼ିଆ ଭାଷା ଆପ୍">
+    <meta property="og:description" content="ଆମ ଭାଷା, ଆମ ପରିଚୟ | ଓଡ଼ିଆ ଶିଖିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://odiabhasa.pages.dev/open">
     <meta property="og:image" content="https://imsbg.github.io/odiabhasa/images/app.png">
-    
-    <!-- FONTS -->
+
+    <!-- TWITTER CARDS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ଓଡ଼ିଆ ଭାଷା ଆପ୍">
+    <meta name="twitter:description" content="ଆମ ଭାଷା, ଆମ ପରିଚୟ | ଓଡ଼ିଆ ଶିଖିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍">
+    <meta name="twitter:image" content="https://imsbg.github.io/odiabhasa/images/app.png">
+
+    <!-- FONTS & ICONS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" />
 
     <style>
-        /* --- GLOBAL VARIABLES & THEME --- */
         :root {
             --font-main: 'Google Sans', sans-serif;
             --font-odia: 'Noto Sans Oriya', sans-serif;
+            --primary: #1a73e8;
             --primary-red: #d32f2f;
-            --primary-red-hover: #b71c1c;
-            --bg-body: #f4f7f9;
-            --bg-home: #ffffff;
-            --text-dark: #1e293b;
+            --pink-accent: #EC407A;
+            --bg-app: #f7f9fc;
+            --surface: #ffffff;
+            --text-dark: #111827;
             --text-muted: #64748b;
         }
 
-        /* --- BASE STYLES & RESET --- */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: var(--font-main);
+            font-family: var(--font-odia), var(--font-main);
             margin: 0;
             padding: 0;
             min-height: 100vh;
             color: var(--text-dark);
-            background-color: var(--bg-body);
+            background-color: #edf1f7;
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: background 0.4s ease;
+            overflow-x: hidden;
         }
 
         body.card-mode {
@@ -66,10 +71,30 @@
         .hidden { display: none !important; }
         a { text-decoration: none; color: inherit; }
 
-        /* --- ANIMATIONS --- */
+        /* Bouncing clickable feel (from HomeScreen.kt bouncingClickable) */
+        .bounce-card {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, box-shadow 0.22s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .bounce-card:active {
+            transform: scale(0.94);
+            opacity: 0.85;
+        }
+
         @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bulbPulse {
+            0%, 100% { transform: scale(0.95); color: #FFC107; background: rgba(255, 193, 7, 0.15); }
+            50% { transform: scale(1.15); color: #FF5722; background: rgba(255, 87, 34, 0.18); }
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
         }
 
         @keyframes pulseGlow {
@@ -79,321 +104,1056 @@
         }
 
         /* =========================================
-           VIEW 1: HOME UI (App Like)
+           VIEW 1: HOME SCREEN (HomeScreen.kt Clone)
            ========================================= */
         #view-home {
             width: 100%;
-            max-width: 480px; /* Perfect mobile width */
-            background: var(--bg-home);
+            max-width: 480px;
             min-height: 100vh;
+            background: var(--bg-app);
             position: relative;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.05); /* Gives a phone outline on desktop */
-            animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.08);
+            padding-bottom: 136px;
         }
 
-        /* Glassmorphic Header */
-        .home-header {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 18px 24px;
-            display: flex; align-items: center;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+        /* Top Header */
+        .app-top-header {
+            padding: 22px 24px 8px 24px;
+            background: var(--bg-app);
         }
-        
-        .home-header .material-symbols-rounded {
-            font-size: 28px;
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            font-family: var(--font-odia);
+            font-size: 30px;
+            font-weight: 700;
             color: var(--text-dark);
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .quiz-bulb-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+            animation: bulbPulse 2.4s ease-in-out infinite;
+        }
+        .quiz-bulb-btn.solved {
+            animation: none;
+            background: transparent;
+            color: #9ca3af;
+        }
+        .quiz-bulb-btn .material-symbols-rounded {
+            font-size: 28px;
         }
 
-        .home-title { 
-            font-family: var(--font-odia); 
-            font-weight: 700; 
-            font-size: 22px; 
-            margin-left: 16px;
-            background: linear-gradient(90deg, #d32f2f, #ff5252);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* Marquee Bar */
+        .marquee-box {
+            margin: 10px 24px 4px 24px;
+            border-radius: 12px;
+            background: rgba(26, 115, 232, 0.08);
+            padding: 7px 12px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-text {
+            display: inline-block;
+            font-family: var(--font-odia);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary);
+            padding-left: 100%;
+            animation: marqueeScroll 18s linear infinite;
         }
 
-        .home-body { 
-            padding: 20px 24px 40px 24px; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 28px; 
+        /* Sticky Banner Carousel */
+        .banner-section {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bg-app);
+            padding: 10px 0 12px 0;
         }
 
-        /* Banner */
-        .banner-img { 
-            width: 100%; 
-            aspect-ratio: 16/9; 
-            object-fit: cover; 
-            border-radius: 20px; 
-            background: #eee;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease;
+        .carousel-viewport {
+            overflow: hidden;
+            width: 100%;
+            padding: 0 24px;
         }
-        .banner-img:active { transform: scale(0.98); }
 
-        .section-title { 
-            font-family: var(--font-odia); 
-            font-weight: 700; 
-            font-size: 20px; 
-            margin: 0 0 16px 0; 
+        .carousel-track {
+            display: flex;
+            gap: 16px;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .banner-slide {
+            flex: 0 0 100%;
+            height: 195px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            background: #e2e8f0;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .banner-promo-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-family: var(--font-odia);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 12px;
+            z-index: 2;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px 16px 14px 16px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.88));
+            color: #ffffff;
+        }
+
+        .banner-caption {
+            font-family: var(--font-odia);
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .banner-para {
+            font-family: var(--font-odia);
+            font-size: 12.5px;
+            opacity: 0.86;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .carousel-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.55);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            width: 28px;
+            background: var(--pink-accent);
+        }
+
+        /* Tab Views */
+        .tab-panel {
+            display: none;
+            padding: 6px 24px 16px 24px;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .tab-panel.active {
+            display: flex;
+            animation: tabFadeScale 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes tabFadeScale {
+            from { opacity: 0.15; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .section-heading {
+            font-family: var(--font-odia);
+            font-size: 22px;
+            font-weight: 700;
             color: var(--text-dark);
+            margin: 4px 0 0 0;
         }
-        
-        /* Category Grid */
-        .cat-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 16px; 
-        }
-        .cat-card { 
-            background: #ffffff; 
-            border-radius: 20px; 
-            padding: 16px 8px; 
-            text-align: center; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            cursor: pointer; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            border: 1px solid rgba(0,0,0,0.03);
-            transition: all 0.2s ease; 
-        }
-        .cat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.08); }
-        .cat-card:active { transform: scale(0.95); }
 
-        .cat-circle { 
-            width: 56px; height: 56px; 
-            border-radius: 50%; 
-            display: flex; align-items: center; justify-content: center; 
-            font-family: var(--font-odia); font-weight: 700; font-size: 22px; 
-            margin-bottom: 12px;
-            box-shadow: inset 0 -3px 6px rgba(0,0,0,0.05);
+        /* Category 3-column Grid */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
         }
-        
-        /* Themed Gradients for Categories */
-        .c-swara { background: linear-gradient(135deg, #ffcdd2, #ffebee); color: #c62828; }
-        .c-byanjana { background: linear-gradient(135deg, #bbdefb, #e3f2fd); color: #1565c0; }
-        .c-barna { background: linear-gradient(135deg, #c8e6c9, #e8f5e9); color: #2e7d32; }
-        .c-matra { background: linear-gradient(135deg, #ffecb3, #fff8e1); color: #f57f17; }
-        .c-phala { background: linear-gradient(135deg, #e1bee7, #f3e5f5); color: #6a1b9a; }
-        .c-yukta { background: linear-gradient(135deg, #c5cae9, #e8eaf6); color: #283593; }
 
-        .cat-label { font-family: var(--font-odia); font-size: 13px; font-weight: 600; color: #334155; }
-
-        /* Number Strip */
-        .num-strip { 
-            background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%); 
-            border-radius: 20px; 
-            padding: 20px 24px; 
-            display: flex; 
-            align-items: center; 
-            overflow: hidden; 
-            white-space: nowrap; 
-            cursor: pointer; 
-            box-shadow: 0 8px 16px rgba(0, 151, 167, 0.15);
-            transition: transform 0.2s ease;
+        .cat-card {
+            background: var(--surface);
+            border-radius: 26px;
+            height: 124px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
         }
-        .num-strip:active { transform: scale(0.98); }
-        .num-label { font-family: var(--font-odia); font-size: 22px; font-weight: 700; color: #006064; margin-right: 16px; }
-        .num-text { font-family: var(--font-odia); font-size: 24px; color: #006064; letter-spacing: 12px; opacity: 0.8; font-weight: 600; }
 
-        /* UI Cards (Bottom List) */
-        .ui-list { display: flex; flex-direction: column; gap: 16px; }
-        
-        .ui-card { 
-            width: 100%; border-radius: 20px; 
-            padding: 20px 24px; display: flex; align-items: center; 
-            box-sizing: border-box; color: white; 
-            cursor: pointer; 
+        .cat-squircle {
+            width: 58px;
+            height: 58px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-odia);
+            font-size: 26px;
+            font-weight: 700;
+            color: rgba(17, 24, 39, 0.82);
+            margin-bottom: 11px;
+        }
+
+        .bg-swara { background: #FFEAEA; }
+        .bg-byanjana { background: #E8F4FD; }
+        .bg-barna { background: #E8FCEF; }
+        .bg-matra { background: #FFF3CD; }
+        .bg-phala { background: #F1E3F3; }
+        .bg-yukta { background: #E5E8FA; }
+
+        .cat-label {
+            font-family: var(--font-odia);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        /* Sankhya Special Card */
+        .sankhya-card {
+            height: 88px;
+            border-radius: 28px;
+            background: #E0F7FA;
+            box-shadow: 0 10px 22px rgba(0, 96, 100, 0.14);
+            display: flex;
+            align-items: center;
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease; 
         }
-        
-        /* Glossy effect */
-        .ui-card::before {
-            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
-            transform: scale(0); transition: transform 0.5s ease;
-        }
-        .ui-card:hover::before { transform: scale(1); }
-        .ui-card:hover { transform: translateY(-3px); }
-        .ui-card:active { transform: translateY(0) scale(0.98); }
 
-        .ui-card.orange { 
-            background: linear-gradient(135deg, #FF9800, #FF5722); 
-            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.25); 
+        .sankhya-label {
+            font-family: var(--font-odia);
+            font-size: 26px;
+            font-weight: 900;
+            color: #006064;
+            padding-left: 22px;
+            padding-right: 8px;
+            flex-shrink: 0;
         }
-        .ui-card.purple { 
-            background: linear-gradient(135deg, #7226FF, #4362FF); 
-            box-shadow: 0 10px 20px rgba(67, 98, 255, 0.25); 
+
+        .sankhya-scroll {
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+            white-space: nowrap;
+            flex: 1;
+            height: 100%;
+            padding-right: 48px;
         }
-        .ui-card.white { 
-            background: #ffffff; color: var(--text-dark); 
-            border: 1px solid rgba(0,0,0,0.05); 
-            box-shadow: 0 8px 16px rgba(0,0,0,0.04);
+        .sankhya-scroll::-webkit-scrollbar { display: none; }
+
+        .sankhya-nums {
+            font-family: var(--font-odia);
+            font-size: 26px;
+            font-weight: 700;
+            color: rgba(0, 96, 100, 0.8);
+            letter-spacing: 6px;
         }
-        
-        .card-icon { font-size: 36px; margin-right: 16px; }
-        .card-content { flex: 1; }
-        .card-h { font-family: var(--font-odia); font-size: 18px; font-weight: 700; display: block; margin-bottom: 4px; }
-        .card-s { font-family: var(--font-odia); font-size: 13px; opacity: 0.85; display: block; }
+
+        .sankhya-fade {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 80px;
+            pointer-events: none;
+            background: linear-gradient(to right, transparent, #E0F7FA);
+        }
+
+        /* Ganita Tilted Card */
+        .ganita-card {
+            height: 92px;
+            border-radius: 28px;
+            background: #FFD600;
+            border: 1.5px solid rgba(69, 90, 100, 0.12);
+            box-shadow: 0 14px 28px rgba(255, 214, 0, 0.45);
+            transform: rotate(-1.5deg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 26px;
+            margin: 4px 0;
+        }
+        .ganita-card:active {
+            transform: rotate(-1.5deg) scale(0.94);
+        }
+        .ganita-title, .ganita-eq {
+            font-family: var(--font-odia);
+            font-weight: 900;
+            color: #455A64;
+        }
+        .ganita-title { font-size: 26px; }
+        .ganita-eq { font-size: 24px; }
+
+        /* Feature Action Cards (Gradient & Surface) */
+        .feature-row-card {
+            width: 100%;
+            border-radius: 28px;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feature-row-card .lead-icon {
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .feature-row-card .text-col {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .feature-row-card .card-title {
+            display: block;
+            font-family: var(--font-odia);
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .feature-row-card .card-sub {
+            display: block;
+            font-family: var(--font-odia);
+            font-size: 13.5px;
+            margin-top: 2px;
+        }
+
+        .card-grad-orange {
+            background: linear-gradient(135deg, #FF8C00, #FF3D00);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 14px 26px rgba(255, 61, 0, 0.32);
+        }
+        .card-grad-green {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 14px 26px rgba(46, 125, 50, 0.32);
+        }
+        .card-grad-purple {
+            background: linear-gradient(135deg, #667EEA, #764BA2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 14px 26px rgba(118, 75, 162, 0.34);
+        }
+        .card-grad-cyan {
+            background: linear-gradient(45deg, #4FACFE, #00F2FE);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 14px 26px rgba(0, 242, 254, 0.32);
+        }
+        .card-grad-gold {
+            background: linear-gradient(135deg, #FFD700, #D4AF37, #B8860B);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 14px 26px rgba(212, 175, 55, 0.36);
+        }
+        .card-grad-orange .card-sub,
+        .card-grad-green .card-sub,
+        .card-grad-purple .card-sub,
+        .card-grad-cyan .card-sub,
+        .card-grad-gold .card-sub {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .card-surface {
+            background: var(--surface);
+            color: var(--text-dark);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.055);
+        }
+        .card-surface .lead-icon,
+        .card-surface .trail-icon {
+            color: var(--primary);
+        }
+        .card-surface .card-sub {
+            color: rgba(17, 24, 39, 0.65);
+        }
+
+        /* Explore Tab - Big Cards Horizontal Row */
+        .big-cards-row {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 4px 2px 14px 2px;
+            scrollbar-width: none;
+        }
+        .big-cards-row::-webkit-scrollbar { display: none; }
+
+        .big-card {
+            flex: 0 0 218px;
+            height: 256px;
+            border-radius: 28px;
+            background: var(--surface);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .big-card-visual {
+            height: 174px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .big-card-visual .material-symbols-rounded {
+            font-size: 72px;
+            color: rgba(255, 255, 255, 0.92);
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.14));
+        }
+
+        .vis-odisha { background: linear-gradient(135deg, #FFB74D, #FFCC80); }
+        .vis-lang { background: linear-gradient(135deg, #66BB6A, #A5D6A7); }
+        .vis-lipi { background: linear-gradient(135deg, #42A5F5, #90CAF9); }
+
+        .big-card-body {
+            padding: 14px 16px;
+        }
+        .big-card-title {
+            font-family: var(--font-odia);
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .big-card-sub {
+            font-family: var(--font-odia);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .explore-watermark {
+            text-align: center;
+            padding: 28px 0 16px 0;
+            font-family: var(--font-odia);
+            font-size: 28px;
+            font-weight: 900;
+            line-height: 1.35;
+            color: rgba(0, 0, 0, 0.18);
+        }
 
         /* =========================================
-           VIEW 2: CARD UI (Deep Link / Ama Gouraba)
+           LIQUID GLASS FLOATING BOTTOM NAV BAR
+           ========================================= */
+        .floating-bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            padding: 0 22px 22px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .glass-nav-pill {
+            pointer-events: auto;
+            flex: 1;
+            border-radius: 38px;
+            padding: 7px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.68));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 18px 36px rgba(26, 115, 232, 0.18), 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: none;
+        }
+        .glass-nav-pill.scrubbing {
+            transform: scale(1.025);
+        }
+
+        .glass-nav-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            height: 58px;
+            align-items: center;
+        }
+
+        .glass-lens {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: calc(100% / 3);
+            height: 58px;
+            border-radius: 30px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(26, 115, 232, 0.14));
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 6px 14px rgba(26, 115, 232, 0.16);
+            transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1), scale 0.25s ease;
+            pointer-events: none;
+        }
+        .glass-nav-pill.scrubbing .glass-lens {
+            transition: transform 0.08s linear;
+            box-shadow: 0 10px 22px rgba(26, 115, 232, 0.28);
+        }
+
+        .nav-tab-btn {
+            position: relative;
+            z-index: 2;
+            height: 58px;
+            border: none;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            color: rgba(17, 24, 39, 0.58);
+            font-family: var(--font-odia);
+            font-size: 12px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+        .nav-tab-btn .material-symbols-rounded {
+            font-size: 24px;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .nav-tab-btn.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .nav-tab-btn.active .material-symbols-rounded {
+            transform: scale(1.12);
+        }
+
+        /* Smoked Glass Circular Menu Button */
+        .smoked-menu-btn {
+            pointer-events: auto;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.86), rgba(17, 24, 39, 0.96));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.2px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 18px 34px rgba(17, 24, 39, 0.28);
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .smoked-menu-btn .material-symbols-rounded {
+            font-size: 30px;
+        }
+
+        /* Daily Quiz Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+        .quiz-card {
+            width: 100%;
+            max-width: 380px;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+            animation: fadeSlideUp 0.3s ease;
+        }
+        .quiz-title {
+            font-family: var(--font-odia);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+        }
+        .quiz-counter {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .quiz-question {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 18px 0;
+            line-height: 1.5;
+        }
+        .quiz-option {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(17, 24, 39, 0.14);
+            background: #ffffff;
+            font-family: var(--font-odia);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .quiz-option.correct { background: #66BB6A; color: #fff; border-color: transparent; }
+        .quiz-option.wrong { background: #E57373; color: #fff; border-color: transparent; }
+        .quiz-btn-primary {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-family: var(--font-odia);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .quiz-btn-text {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-odia);
+            font-size: 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            padding: 8px 16px;
+        }
+
+        /* =========================================
+           VIEW 2: CARD UI (Deep Link Landing Page)
            ========================================= */
         #view-card {
             background: #ffffff;
-            width: 100%; max-width: 400px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            position: relative; overflow: hidden;
-            padding: 48px 32px 32px 32px;
-            box-sizing: border-box;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 26px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            padding: 46px 30px 30px 30px;
             text-align: center;
-            display: flex; flex-direction: column; align-items: center;
-            animation: fadeSlideUp 0.5s ease-out forwards;
-        }
-        
-        /* Top Red Accent Line */
-        #view-card::before { 
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; 
-            background: linear-gradient(90deg, #d32f2f, #ff5252); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeSlideUp 0.45s ease-out forwards;
         }
 
-        #main-image { 
-            width: 140px; height: auto; border-radius: 16px; 
-            box-shadow: 0 12px 28px rgba(0,0,0,0.15); 
-            object-fit: contain; margin-bottom: 28px; 
+        #view-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #d32f2f, #ff5252);
         }
-        
-        #page-title { font-family: var(--font-odia); font-size: 26px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-dark); line-height: 1.3; }
-        #page-subtitle { font-family: var(--font-odia); font-size: 15px; color: var(--text-muted); margin: 0 0 32px 0; }
 
-        /* Modern Spinner */
-        .spinner { 
-            width: 36px; height: 36px; 
-            border: 3px solid rgba(211, 47, 47, 0.1); 
-            border-top: 3px solid var(--primary-red); 
-            border-radius: 50%; 
-            animation: spin 1s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite; 
-            margin: 0 auto 16px auto; 
+        #main-image {
+            width: 136px;
+            height: auto;
+            border-radius: 18px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+            object-fit: contain;
+            margin-bottom: 24px;
+        }
+
+        #page-title {
+            font-family: var(--font-odia);
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: var(--text-dark);
+            line-height: 1.35;
+        }
+
+        #page-subtitle {
+            font-family: var(--font-odia);
+            font-size: 15px;
+            color: var(--text-muted);
+            margin: 0 0 28px 0;
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid rgba(211, 47, 47, 0.12);
+            border-top: 3px solid var(--primary-red);
+            border-radius: 50%;
+            animation: spin 0.95s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+            margin: 0 auto 14px auto;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Buttons */
-        .action-btn { 
-            display: flex; align-items: center; justify-content: center; 
-            width: 100%; padding: 16px; border-radius: 16px; 
-            font-family: var(--font-odia); font-weight: 700; font-size: 16px; 
-            gap: 12px; margin-bottom: 14px; 
-            transition: all 0.2s ease;
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            border-radius: 16px;
+            font-family: var(--font-odia);
+            font-weight: 700;
+            font-size: 16px;
+            gap: 10px;
+            margin-bottom: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .btn-red { 
-            background: linear-gradient(135deg, #e53935 0%, #c62828 100%); 
-            color: white; border: none; 
-            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3); 
+        .btn-red {
+            background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
             animation: pulseGlow 2s infinite;
         }
-        .btn-red:hover { box-shadow: 0 10px 24px rgba(211, 47, 47, 0.4); transform: translateY(-2px); }
-        .btn-red:active { transform: scale(0.98); }
+        .btn-red:active { transform: scale(0.97); }
 
-        .btn-white { 
-            background: #f8fafc; color: var(--text-dark); 
-            border: 1px solid #e2e8f0; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        .btn-white {
+            background: #f8fafc;
+            color: var(--text-dark);
+            border: 1px solid #e2e8f0;
         }
-        .btn-white:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-2px); }
-        
-        .footer { margin-top: 28px; font-size: 12px; color: #94a3b8; text-align: center; }
+        .btn-white:active { transform: scale(0.97); }
 
-        /* Mobile specific adjustments */
+        .back-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+
         @media (max-width: 480px) {
-            #view-home { box-shadow: none; border-radius: 0; }
+            #view-home { box-shadow: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 
-      ================================================================
-      VIEW 1: HOME UI (Shown if URL has NO parameters)
-      ================================================================
-    -->
+    <!-- ================================================================
+         VIEW 1: HOME SCREEN (Matches HomeScreen.kt)
+         Shown when URL has NO parameters (/open)
+         ================================================================ -->
     <div id="view-home">
-        <header class="home-header">
-            <span class="material-symbols-rounded">menu</span>
-            <span class="home-title">ଓଡ଼ିଆ ଭାଷା</span>
+        <!-- Top Header -->
+        <header class="app-top-header">
+            <div class="header-row">
+                <h1 class="header-title">ଓଡ଼ିଆ ଭାଷା</h1>
+                <button id="quiz-bulb-btn" class="quiz-bulb-btn hidden" aria-label="ଦୈନିକ କୁଇଜ୍">
+                    <span class="material-symbols-rounded">lightbulb</span>
+                </button>
+            </div>
         </header>
 
-        <div class="home-body">
-            <img src="https://imsbg.github.io/Odia-Bhasa-App-Photos/img/bnvp2.png" class="banner-img" alt="Banner">
+        <!-- Dynamic Marquee Ticker -->
+        <div id="marquee-box" class="marquee-box hidden">
+            <span id="marquee-text" class="marquee-text"></span>
+        </div>
 
-            <!-- Category Grid -->
-            <div>
-                <div class="section-title">ବିଭାଗ</div>
-                <div class="cat-grid">
-                    <a href="?Swara" class="cat-card"><div class="cat-circle c-swara">ଅ</div><div class="cat-label">ସ୍ୱରବର୍ଣ୍ଣ</div></a>
-                    <a href="?Byanjana" class="cat-card"><div class="cat-circle c-byanjana">କ</div><div class="cat-label">ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ</div></a>
-                    <a href="?Barna_Parichaya" class="cat-card"><div class="cat-circle c-barna">ବର୍ଣ୍ଣ</div><div class="cat-label">ବର୍ଣ୍ଣ ପରିଚୟ</div></a>
-                    <a href="?Matra" class="cat-card"><div class="cat-circle c-matra">ା</div><div class="cat-label">ମାତ୍ରା</div></a>
-                    <a href="?Phala" class="cat-card"><div class="cat-circle c-phala">୍ୟ</div><div class="cat-label">ଫଳା</div></a>
-                    <a href="?Yukta" class="cat-card"><div class="cat-circle c-yukta">ଙ୍କ</div><div class="cat-label">ଯୁକ୍ତାକ୍ଷର</div></a>
+        <!-- Sticky Banner Carousel -->
+        <section class="banner-section">
+            <div class="carousel-viewport" id="carousel-viewport">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="banner-slide">
+                        <img src="https://imsbg.github.io/Odia-Bhasa-App-Photos/img/bnvp2.png" alt="ଓଡ଼ିଆ ଭାଷା">
+                    </div>
                 </div>
             </div>
+            <div class="carousel-dots" id="carousel-dots">
+                <button class="carousel-dot active" aria-label="Banner 1"></button>
+            </div>
+        </section>
 
-            <a href="?Sankhya" class="num-strip">
-                <div class="num-label">ସଂଖ୍ୟା :</div>
-                <div class="num-text">୦ ୧ ୨ ୩ ୪ ୫ ୬ ୭</div>
-            </a>
+        <!-- TAB 0: ଶିକ୍ଷା (HomeTabContent) -->
+        <section id="tab-0" class="tab-panel active">
+            <h2 class="section-heading">ବିଭାଗ</h2>
 
-            <!-- Bottom Cards -->
-            <div class="ui-list">
-                <a href="?Writing" class="ui-card orange">
-                    <span class="material-symbols-rounded card-icon">edit</span>
-                    <div class="card-content">
-                        <span class="card-h">ଅକ୍ଷର ଲେଖି ଶିଖନ୍ତୁ</span>
-                        <span class="card-s">ଅକ୍ଷର ଉପରେ ଲେଖନ୍ତୁ</span>
-                    </div>
-                    <span class="material-symbols-rounded">chevron_right</span>
+            <div class="cat-grid">
+                <a href="?SWARA" class="cat-card bounce-card">
+                    <div class="cat-squircle bg-swara">ଅ</div>
+                    <div class="cat-label">ସ୍ୱରବର୍ଣ୍ଣ</div>
                 </a>
-
-                <a href="?Madhu_Barnabodha" class="ui-card purple">
-                    <span class="material-symbols-rounded card-icon">menu_book</span>
-                    <div class="card-content">
-                        <span class="card-h">ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ</span>
-                        <span class="card-s">ପଢିବା ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ</span>
-                    </div>
-                    <span class="material-symbols-rounded">chevron_right</span>
+                <a href="?BYANJANA" class="cat-card bounce-card">
+                    <div class="cat-squircle bg-byanjana">କ</div>
+                    <div class="cat-label">ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ</div>
                 </a>
-
-                <a href="?Odia_Calendar" class="ui-card white">
-                    <span class="material-symbols-rounded card-icon" style="color:#1976D2">calendar_month</span>
-                    <div class="card-content">
-                        <span class="card-h">କ୍ୟାଲେଣ୍ଡର</span>
-                        <span class="card-s">ପର୍ବପର୍ବାଣି ଓ ଛୁଟିଦିନ ଦେଖନ୍ତୁ</span>
-                    </div>
-                    <span class="material-symbols-rounded" style="color:#cbd5e1">chevron_right</span>
+                <a href="?BARNA_PARICHAYA" class="cat-card bounce-card">
+                    <div class="cat-squircle bg-barna">ବର୍ଣ୍ଣ</div>
+                    <div class="cat-label">ବର୍ଣ୍ଣ ପରିଚୟ</div>
+                </a>
+                <a href="?MATRA" class="cat-card bounce-card">
+                    <div class="cat-squircle bg-matra">ା</div>
+                    <div class="cat-label">ମାତ୍ରା</div>
+                </a>
+                <a href="?PHALA" class="cat-card bounce-card">
+                    <div class="cat-squircle bg-phala">୍ୟ</div>
+                    <div class="cat-label">ଫଳା</div>
+                </a>
+                <a href="?YUKTA" class="cat-card bounce-card">
+                    <div class="cat-squircle bg-yukta">ଙ୍କ</div>
+                    <div class="cat-label">ଯୁକ୍ତାକ୍ଷର</div>
                 </a>
             </div>
+
+            <!-- Sankhya Special Card -->
+            <a href="?SANKHYA" class="sankhya-card bounce-card">
+                <span class="sankhya-label">ସଂଖ୍ୟା :</span>
+                <div class="sankhya-scroll">
+                    <span class="sankhya-nums">୦ ୧ ୨ ୩ ୪ ୫ ୬ ୭ ୮ ୯ ୧୦ ୧୧ ୧୨ ୧୩ ୧୪ ୧୫ ୧୬ ୧୭ ୧୮ ୧୯ ୨୦</span>
+                </div>
+                <div class="sankhya-fade"></div>
+            </a>
+
+            <!-- Ganita Card -->
+            <a href="?GANITA" class="ganita-card bounce-card">
+                <span class="ganita-title">କୁନି ଗଣିତ</span>
+                <span class="ganita-eq">୨ + ୩ = ?</span>
+            </a>
+
+            <!-- Writing Card -->
+            <a href="?WRITING" class="feature-row-card card-grad-orange bounce-card">
+                <span class="material-symbols-rounded lead-icon">edit</span>
+                <div class="text-col">
+                    <span class="card-title">ଅକ୍ଷର ଲେଖି ଶିଖନ୍ତୁ</span>
+                    <span class="card-sub">ଅକ୍ଷର ଉପରେ ଲେଖନ୍ତୁ</span>
+                </div>
+                <span class="material-symbols-rounded">chevron_right</span>
+            </a>
+
+            <!-- Asa Janiba Card -->
+            <a href="?ASA_JANIBA" class="feature-row-card card-grad-green bounce-card">
+                <span class="material-symbols-rounded lead-icon">pets</span>
+                <div class="text-col">
+                    <span class="card-title">ଆସ ଜାଣିବା</span>
+                    <span class="card-sub">ପଶୁପକ୍ଷୀ, ଫଳ ଓ ପନିପରିବା</span>
+                </div>
+                <span class="material-symbols-rounded">chevron_right</span>
+            </a>
+        </section>
+
+        <!-- TAB 1: ବହି (BooksTabContent) -->
+        <section id="tab-1" class="tab-panel">
+            <h2 class="section-heading">ପୁସ୍ତକ ଓ ପାଠାଗାର</h2>
+
+            <a href="?MADHU_BARNABODHA" class="feature-row-card card-grad-purple bounce-card">
+                <span class="material-symbols-rounded lead-icon">book</span>
+                <div class="text-col">
+                    <span class="card-title">ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ</span>
+                    <span class="card-sub">ପଢିବା ପାଇଁ କ୍ଲିକ୍ କରନ୍ତୁ</span>
+                </div>
+                <span class="material-symbols-rounded">chevron_right</span>
+            </a>
+
+            <a href="?SCHOOL_BOOKS" class="feature-row-card card-grad-cyan bounce-card">
+                <span class="material-symbols-rounded lead-icon">school</span>
+                <div class="text-col">
+                    <span class="card-title">ବିଦ୍ୟାଳୟ ବହି</span>
+                    <span class="card-sub">ପ୍ରଥମରୁ ଦଶମ ଶ୍ରେଣୀ</span>
+                </div>
+                <span class="material-symbols-rounded">chevron_right</span>
+            </a>
+
+            <a href="?BAHI" class="feature-row-card card-surface bounce-card">
+                <span class="material-symbols-rounded lead-icon">menu_book</span>
+                <div class="text-col">
+                    <span class="card-title">ପାଠାଗାର</span>
+                    <span class="card-sub">କାହାଣୀ ଓ କବିତା ପଢନ୍ତୁ</span>
+                </div>
+                <span class="material-symbols-rounded trail-icon">chevron_right</span>
+            </a>
+
+            <a href="?PURUNA_BAHI" class="feature-row-card card-grad-gold bounce-card">
+                <span class="material-symbols-rounded lead-icon">library_books</span>
+                <div class="text-col">
+                    <span class="card-title">ପୁରୁଣା ବହି</span>
+                    <span class="card-sub">ପୁରୁଣା ଶିକ୍ଷାବର୍ଷର ପୁସ୍ତକ</span>
+                </div>
+                <span class="material-symbols-rounded">chevron_right</span>
+            </a>
+        </section>
+
+        <!-- TAB 2: ଅନ୍ୟାନ୍ୟ (ExploreTabContent) -->
+        <section id="tab-2" class="tab-panel">
+            <h2 class="section-heading">ଦରକାରୀ ଯନ୍ତ୍ରପାତି</h2>
+
+            <a href="?UTILITY_CATEGORY" class="feature-row-card card-surface bounce-card">
+                <span class="material-symbols-rounded lead-icon">build</span>
+                <div class="text-col">
+                    <span class="card-title">ଉପଯୋଗିତା</span>
+                    <span class="card-sub">ଏକକ ପରିବର୍ତ୍ତନ ଓ ଅନ୍ୟାନ୍ୟ</span>
+                </div>
+                <span class="material-symbols-rounded trail-icon">chevron_right</span>
+            </a>
+
+            <h2 class="section-heading" style="margin-top: 6px;">ଆଉ କିଛି ଉପଯୋଗୀ</h2>
+
+            <a href="?ODIA_CALENDAR" class="feature-row-card card-surface bounce-card">
+                <span class="material-symbols-rounded lead-icon">calendar_today</span>
+                <div class="text-col">
+                    <span class="card-title">କ୍ୟାଲେଣ୍ଡର</span>
+                    <span class="card-sub">ପର୍ବପର୍ବାଣି ଓ ଛୁଟିଦିନ ଦେଖନ୍ତୁ</span>
+                </div>
+                <span class="material-symbols-rounded trail-icon">chevron_right</span>
+            </a>
+
+            <a href="?HARMONIUM" class="feature-row-card card-surface bounce-card">
+                <span class="material-symbols-rounded lead-icon">music_note</span>
+                <div class="text-col">
+                    <span class="card-title">ହାରମୋନିୟମ</span>
+                    <span class="card-sub">ଚାଲ, ହାରମୋନିୟମ ବଜାଇବା!</span>
+                </div>
+                <span class="material-symbols-rounded trail-icon">chevron_right</span>
+            </a>
+
+            <h2 class="section-heading" style="margin-top: 8px;">ଆମ ଇତିହାସ ଓ ଭାଷା</h2>
+
+            <div class="big-cards-row">
+                <a href="?HISTORY_ODISHA" class="big-card bounce-card">
+                    <div class="big-card-visual vis-odisha">
+                        <span class="material-symbols-rounded">temple_hindu</span>
+                    </div>
+                    <div class="big-card-body">
+                        <span class="big-card-title">ଓଡ଼ିଶାର ଇତିହାସ</span>
+                        <span class="big-card-sub">ପଢନ୍ତୁ...</span>
+                    </div>
+                </a>
+
+                <a href="?HISTORY_LANG" class="big-card bounce-card">
+                    <div class="big-card-visual vis-lang">
+                        <span class="material-symbols-rounded">history_edu</span>
+                    </div>
+                    <div class="big-card-body">
+                        <span class="big-card-title">ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ</span>
+                        <span class="big-card-sub">ପଢନ୍ତୁ...</span>
+                    </div>
+                </a>
+
+                <a href="?LIPYANTARA" class="big-card bounce-card">
+                    <div class="big-card-visual vis-lipi">
+                        <span class="material-symbols-rounded">translate</span>
+                    </div>
+                    <div class="big-card-body">
+                        <span class="big-card-title">ଲିପ୍ୟନ୍ତର</span>
+                        <span class="big-card-sub">ପଢନ୍ତୁ...</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="explore-watermark">
+                ଆମ ଭାଷା,<br>ଆମ ପରିଚୟ
+            </div>
+        </section>
+
+        <!-- Liquid Glass Floating Bottom Navigation + Smoked Glass Menu Button -->
+        <div class="floating-bottom-dock">
+            <nav class="glass-nav-pill" id="glass-nav-pill" aria-label="Main Navigation">
+                <div class="glass-nav-inner" id="glass-nav-inner">
+                    <div class="glass-lens" id="glass-lens"></div>
+
+                    <button type="button" class="nav-tab-btn active" data-tab="0">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>ଶିକ୍ଷା</span>
+                    </button>
+                    <button type="button" class="nav-tab-btn" data-tab="1">
+                        <span class="material-symbols-rounded">menu_book</span>
+                        <span>ବହି</span>
+                    </button>
+                    <button type="button" class="nav-tab-btn" data-tab="2">
+                        <span class="material-symbols-rounded">explore</span>
+                        <span>ଅନ୍ୟାନ୍ୟ</span>
+                    </button>
+                </div>
+            </nav>
+
+            <a href="?MENU" class="smoked-menu-btn bounce-card" aria-label="ମେନୁ">
+                <span class="material-symbols-rounded">menu</span>
+            </a>
         </div>
     </div>
 
-    <!-- 
-      ================================================================
-      VIEW 2: CARD UI (Shown if URL HAS parameters)
-      This view contains the IDs expected by the JavaScript logic.
-      ================================================================
-    -->
+    <!-- Daily Quiz Modal -->
+    <div id="quiz-modal" class="modal-backdrop hidden">
+        <div class="quiz-card" id="quiz-card-body"></div>
+    </div>
+
+    <!-- ================================================================
+         VIEW 2: CARD UI (Deep Link View)
+         Shown when URL HAS parameters (e.g. ?HOME, ?SWARA, ?BAHI=...)
+         ================================================================ -->
     <div id="view-card" class="hidden">
         <div>
-            <img id="main-image" src="https://imsbg.github.io/odiabhasa/images/app.png" alt="Content">
+            <img id="main-image" src="https://imsbg.github.io/odiabhasa/images/app.png" alt="ଓଡ଼ିଆ ଭାଷା">
         </div>
 
         <h1 id="page-title">ଓଡ଼ିଆ ଭାଷା</h1>
@@ -413,6 +1173,10 @@
                 <span class="material-symbols-rounded">menu_book</span>
                 ୱେବସାଇଟ୍ ରେ ପଢ଼ନ୍ତୁ
             </a>
+            <a href="/open" class="back-home-link">
+                <span class="material-symbols-rounded" style="font-size:18px;">arrow_back</span>
+                ମୁଖ୍ୟ ପୃଷ୍ଠା ଦେଖନ୍ତୁ
+            </a>
         </div>
 
         <div class="footer">
@@ -420,58 +1184,90 @@
         </div>
     </div>
 
-    <!-- 
-      ================================================================
-      JAVASCRIPT LOGIC (Unchanged)
-      ================================================================
-    -->
+    <!-- ================================================================
+         MAIN JAVASCRIPT (Deep Link + HomeScreen.kt Interactive Logic)
+         ================================================================ -->
     <script>
-      (function() {
-        // --- VIEW TOGGLE LOGIC (Added to switch UI based on URL) ---
+      (function () {
         const viewHome = document.getElementById('view-home');
         const viewCard = document.getElementById('view-card');
-        
-        // If query parameters exist (length > 1 because '?' is 1), show Card UI. Else show Home UI.
-        if (window.location.search.length > 1) {
-            viewHome.classList.add('hidden');
-            viewCard.classList.remove('hidden');
-            document.body.classList.add('card-mode');
-        } else {
-            viewHome.classList.remove('hidden');
-            viewCard.classList.add('hidden');
-            document.body.classList.remove('card-mode');
-            // Stop execution here for Home UI so we don't auto-redirect to app/store
-            return; 
-        }
-
-        // --- ORIGINAL LOGIC BELOW ---
         const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa';
-        const WEB_READER_BASE_URL = 'https://imsbg.github.io/odiabhasa/read?book='; 
+        const WEB_READER_BASE_URL = 'https://imsbg.github.io/odiabhasa/read?book=';
 
+        // Complete Uppercase Route Map (All Odia Names)
         const titleMap = {
-            "Swara": "ସ୍ଵରବର୍ଣ୍ଣ",
-            "Byanjana": "ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ",
-            "Sankhya": "୧ ରୁ ୧୦୦ ପର୍ଯ୍ୟନ୍ତ ସଂଖ୍ୟା",
-            "Yukta": "ଯୁକ୍ତାକ୍ଷର",
-            "Barna_Parichaya": "ବର୍ଣ୍ଣ ପରିଚୟ",
-            "Matra": "ମାତ୍ରା",
-            "Phala": "ଫଳା",
-            "Bahi": "ଓଡ଼ିଆ ବହି",
-            "Book_Reader": "ବହି ପଢିବା",
-            "Menu": "ମେନୁ",
-            "About": "ଆପ୍ ବିଷୟରେ",
-            "History_Odisha": "ଓଡ଼ିଶାର ଇତିହାସ",
-            "History_Lang": "ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ",
-            "Lipyantara": "ଲିପ୍ୟନ୍ତର",
-            "Odia_Calendar": "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର",
-            "Madhu_Barnabodha": "ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ",
-            "Writing": "ଓଡ଼ିଆ ଅକ୍ଷର ଲେଖି ଶିଖନ୍ତୁ"
+          // Main
+          HOME: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
+          MENU: "ମେନୁ",
+          ABOUT: "ଆପ୍ ବିଷୟରେ",
+          ODIA_CALENDAR: "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର",
+          HARMONIUM: "ହାରମୋନିୟମ୍",
+
+          // Odia Learning
+          SWARA: "ସ୍ୱରବର୍ଣ୍ଣ",
+          BYANJANA: "ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ",
+          SANKHYA: "୧ ରୁ ୧୦୦ ପର୍ଯ୍ୟନ୍ତ ସଂଖ୍ୟା",
+          YUKTA: "ଯୁକ୍ତାକ୍ଷର",
+          MATRA: "ମାତ୍ରା",
+          PHALA: "ଫଳା",
+          BARNA_PARICHAYA: "ବର୍ଣ୍ଣ ପରିଚୟ",
+          MADHU_BARNABODHA: "ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ",
+          WRITING: "ଓଡ଼ିଆ ଅକ୍ଷର ଲେଖି ଶିଖନ୍ତୁ",
+
+          // School Books
+          SCHOOL_BOOKS: "ବିଦ୍ୟାଳୟ ବହି",
+          CLASS_1: "ପ୍ରଥମ ଶ୍ରେଣୀ ବହି",
+          CLASS_2: "ଦ୍ୱିତୀୟ ଶ୍ରେଣୀ ବହି",
+          CLASS_3: "ତୃତୀୟ ଶ୍ରେଣୀ ବହି",
+          CLASS_4: "ଚତୁର୍ଥ ଶ୍ରେଣୀ ବହି",
+          CLASS_5: "ପଞ୍ଚମ ଶ୍ରେଣୀ ବହି",
+          CLASS_6: "ଷଷ୍ଠ ଶ୍ରେଣୀ ବହି",
+          CLASS_7: "ସପ୍ତମ ଶ୍ରେଣୀ ବହି",
+          CLASS_8: "ଅଷ୍ଟମ ଶ୍ରେଣୀ ବହି",
+          CLASS_9: "ନବମ ଶ୍ରେଣୀ ବହି",
+          CLASS_10: "ଦଶମ ଶ୍ରେଣୀ ବହି",
+
+          // Ganita & Utilities
+          GANITA: "କୁନି ଗଣିତ",
+          GAMES_CATEGORY: "ଖେଳ ବିଭାଗ",
+          LEARNING_CATEGORY: "ଶିକ୍ଷା ବିଭାଗ",
+          UTILITY_CATEGORY: "ଉପଯୋଗିତା ବିଭାଗ",
+          LEARNING_PANIKIA: "ପଣିକିଆ",
+          LEARNING_ORDINALS: "କ୍ରମବାଚକ ସଂଖ୍ୟା",
+          LEARNING_COUNTING: "ଗଣତି ଶିକ୍ଷା",
+          GAME_MATH_QUIZ: "ଗଣିତ ପ୍ରଶ୍ନୋତ୍ତର",
+          GAME_LOGIC: "ତର୍କ ଖେଳ",
+          GAME_WORD_PROBLEM: "ଶବ୍ଦ ସମସ୍ୟା",
+          GAME_SUDOKU: "ସୁଡୋକୁ ଖେଳ",
+          GAME_FTMN: "ନମ୍ବର ଖେଳ",
+          GAME_SLIDING_PUZZLE: "ସ୍ଲାଇଡିଂ ପଜଲ୍",
+          UTILITY_CALCULATOR: "କାଲକୁଲେଟର",
+          UTILITY_CONVERTER: "ୟୁନିଟ୍ କନଭର୍ଟର",
+          UTILITY_NUM_TO_TEXT: "ସଂଖ୍ୟାରୁ ଅକ୍ଷର",
+          UTILITY_DIGITAL_BAJARA: "ଡିଜିଟାଲ୍ ବଜାର",
+
+          // History, Culture & Library
+          HISTORY_ODISHA: "ଓଡ଼ିଶାର ଇତିହାସ",
+          HISTORY_LANG: "ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ",
+          LIPYANTARA: "ଲିପ୍ୟନ୍ତର",
+          ASA_JANIBA: "ଆସ ଜାଣିବା",
+          BAHI: "ପାଠାଗାର (ଓଡ଼ିଆ ବହି)",
+          PURUNA_BAHI: "ପୁରୁଣା ବହି",
+          BOOK_READER: "ବହି ପଢିବା"
         };
 
-        const params = new URLSearchParams(window.location.search);
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        
-        const ui = {
+        // -------------------------------------------------------------
+        // MODE A: CARD UI (When URL has query params like ?SWARA, ?HOME)
+        // -------------------------------------------------------------
+        if (window.location.search.length > 1) {
+          viewHome.classList.add('hidden');
+          viewCard.classList.remove('hidden');
+          document.body.classList.add('card-mode');
+
+          const params = new URLSearchParams(window.location.search);
+          const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+          const ui = {
             img: document.getElementById('main-image'),
             title: document.getElementById('page-title'),
             subtitle: document.getElementById('page-subtitle'),
@@ -480,82 +1276,446 @@
             actions: document.getElementById('manual-actions'),
             webBtn: document.getElementById('web-read-link'),
             storeBtn: document.getElementById('store-link')
-        };
+          };
 
-        let contentId = null;
+          // Check for specific book (?BAHI=id or ?Bahi=id)
+          let bookId = "";
+          for (const [k, v] of params.entries()) {
+            if (k.toUpperCase() === "BAHI" && v.trim() !== "") {
+              bookId = v.trim();
+              break;
+            }
+          }
 
-        if (params.has('Bahi')) {
-            contentId = params.get('Bahi');
-            const jsonUrl = `https://sbgb.pages.dev/ବହି/ଖାତା/${contentId}.json`;
+          if (bookId) {
+            const jsonUrl = `https://sbgb.pages.dev/ବହି/ଖାତା/${encodeURIComponent(bookId)}.json`;
 
             fetch(jsonUrl)
-                .then(res => res.json())
-                .then(data => {
-                    ui.title.textContent = data.title;
-                    ui.subtitle.textContent = "ଲେଖକ: " + data.author;
-                    
-                    if (data.coverpage) {
-                        ui.img.src = data.coverpage;
-                    }
-                    document.title = data.title + " | ଓଡ଼ିଆ ଭାଷା";
-                })
-                .catch(err => {
-                    console.error("Error fetching book:", err);
-                    ui.title.textContent = "ଓଡ଼ିଆ ବହି";
-                });
-                
-            ui.webBtn.href = WEB_READER_BASE_URL + contentId;
+              .then(res => res.json())
+              .then(data => {
+                ui.title.textContent = data.title || "ଓଡ଼ିଆ ବହି";
+                if (data.author) {
+                  ui.subtitle.textContent = "ଲେଖକ: " + data.author;
+                }
+                if (data.coverpage) {
+                  ui.img.src = data.coverpage;
+                }
+                document.title = (data.title || "ଓଡ଼ିଆ ବହି") + " | ଓଡ଼ିଆ ଭାଷା";
+              })
+              .catch(err => {
+                console.error("Error fetching book:", err);
+                ui.title.textContent = "ଓଡ଼ିଆ ବହି";
+              });
 
-        } else {
-            let key = window.location.search.substring(1).split('=')[0];
+            ui.webBtn.href = WEB_READER_BASE_URL + encodeURIComponent(bookId);
+          } else {
+            const rawKey = window.location.search.substring(1).split('&')[0].split('=')[0];
+            const key = decodeURIComponent(rawKey).toUpperCase();
             if (titleMap[key]) {
-                ui.title.textContent = titleMap[key];
-                contentId = key;
+              ui.title.textContent = titleMap[key];
+              document.title = titleMap[key] + " | ଓଡ଼ିଆ ଭାଷା";
             }
-        }
+          }
 
-        ui.storeBtn.href = PLAY_STORE_URL;
-        const customSchemeUrl = 'odiabhasa://open' + window.location.search;
+          ui.storeBtn.href = PLAY_STORE_URL;
+          const customSchemeUrl = 'odiabhasa://open' + window.location.search;
 
-        if (isMobile) {
-            window.location.href = customSchemeUrl;
+          if (isMobile) {
+            // Non-Android mobile uses custom scheme; Android intent runs in the bottom script too
+            if (!/Android/i.test(navigator.userAgent)) {
+              window.location.href = customSchemeUrl;
+            }
 
-            const fallbackTimeout = setTimeout(function() {
-                ui.loader.classList.add('hidden'); 
-                ui.actions.classList.remove('hidden'); 
-                window.location.href = PLAY_STORE_URL;
+            const fallbackTimeout = setTimeout(function () {
+              ui.loader.classList.add('hidden');
+              ui.actions.classList.remove('hidden');
+              if (bookId) ui.webBtn.classList.remove('hidden');
+              window.location.href = PLAY_STORE_URL;
             }, 2500);
 
             function onVisibilityChange() {
-                if (document.hidden || document.webkitHidden) {
-                    clearTimeout(fallbackTimeout);
-                }
+              if (document.hidden || document.webkitHidden) {
+                clearTimeout(fallbackTimeout);
+              }
             }
             document.addEventListener('visibilitychange', onVisibilityChange, false);
             window.addEventListener('pagehide', () => clearTimeout(fallbackTimeout), false);
-
-        } else {
+          } else {
             ui.status.textContent = "ଓଡ଼ିଆ ଭାଷା ଆପ୍ କୁ ସ୍ୱାଗତ";
             ui.loader.classList.add('hidden');
             ui.actions.classList.remove('hidden');
-            
-            if (params.has('Bahi')) {
-                ui.webBtn.classList.remove('hidden');
+
+            if (bookId) {
+              ui.webBtn.classList.remove('hidden');
             } else {
-                ui.webBtn.classList.add('hidden'); 
+              ui.webBtn.classList.add('hidden');
             }
+          }
+          return;
         }
+
+        // -------------------------------------------------------------
+        // MODE B: HOME UI (HomeScreen.kt Interactive Features)
+        // -------------------------------------------------------------
+        viewHome.classList.remove('hidden');
+        viewCard.classList.add('hidden');
+        document.body.classList.remove('card-mode');
+
+        const BANNER_JSON_URL = "https://odiabhasa.pages.dev/banners/9.json";
+        const QUIZ_JSON_URL = "https://sbgb.pages.dev/quiz/quiz.json";
+        const MARQUEE_JSON_URL = "https://odiabhasa.pages.dev/marquee/3.json";
+        const DEFAULT_BANNER = "https://imsbg.github.io/Odia-Bhasa-App-Photos/img/bnvp2.png";
+        const ALLOWED_HOSTS = ["imsbg.github.io", "play.google.com", "odiabhasa.pages.dev"];
+
+        const odiaDigits = ['୦', '୧', '୨', '୩', '୪', '୫', '୬', '୭', '୮', '୯'];
+        function toOdiaNum(n) {
+          return String(n).replace(/\d/g, d => odiaDigits[Number(d)]);
+        }
+
+        function parseCustomDate(str) {
+          if (!str || !str.trim()) return null;
+          const parts = str.trim().split(' ');
+          const dmy = parts[0].split('-');
+          if (dmy.length !== 3) return null;
+          const hm = (parts[1] || '00:00').split(':');
+          return new Date(
+            Number(dmy[2]),
+            Number(dmy[1]) - 1,
+            Number(dmy[0]),
+            Number(hm[0] || 0),
+            Number(hm[1] || 0)
+          );
+        }
+
+        function isBannerValid(startStr, endStr) {
+          const now = new Date();
+          const start = parseCustomDate(startStr);
+          const end = parseCustomDate(endStr);
+          if (start && now < start) return false;
+          if (end && now > end) return false;
+          return true;
+        }
+
+        function isUrlAllowed(urlStr) {
+          try {
+            const u = new URL(urlStr);
+            if (u.protocol === 'odiabhasa:' && u.hostname === 'open') return true;
+            return ALLOWED_HOSTS.some(h => u.hostname.toLowerCase().includes(h));
+          } catch {
+            return false;
+          }
+        }
+
+        // --- 1. Liquid Glass Floating Nav + Tab Switching (Tap + Scrub) ---
+        const navPill = document.getElementById('glass-nav-pill');
+        const navInner = document.getElementById('glass-nav-inner');
+        const glassLens = document.getElementById('glass-lens');
+        const tabButtons = Array.from(document.querySelectorAll('.nav-tab-btn'));
+        const tabPanels = [
+          document.getElementById('tab-0'),
+          document.getElementById('tab-1'),
+          document.getElementById('tab-2')
+        ];
+
+        let activeTab = 0;
+
+        function setTab(index, lensPos = index) {
+          activeTab = Math.max(0, Math.min(2, index));
+          glassLens.style.transform = `translateX(${lensPos * 100}%)`;
+          tabButtons.forEach((btn, i) => btn.classList.toggle('active', i === activeTab));
+          tabPanels.forEach((panel, i) => panel.classList.toggle('active', i === activeTab));
+        }
+
+        let isPointerDown = false;
+        let startX = 0;
+        let scrubbing = false;
+
+        navInner.addEventListener('pointerdown', (e) => {
+          isPointerDown = true;
+          scrubbing = false;
+          startX = e.clientX;
+          navInner.setPointerCapture(e.pointerId);
+        });
+
+        navInner.addEventListener('pointermove', (e) => {
+          if (!isPointerDown) return;
+          const rect = navInner.getBoundingClientRect();
+          const tabWidth = rect.width / 3;
+          if (!scrubbing && Math.abs(e.clientX - startX) > 10) {
+            scrubbing = true;
+            navPill.classList.add('scrubbing');
+          }
+          if (scrubbing) {
+            const relX = e.clientX - rect.left;
+            const continuousPos = Math.max(0, Math.min(2, (relX / tabWidth) - 0.5));
+            const hoveredTab = Math.max(0, Math.min(2, Math.floor(relX / tabWidth)));
+            setTab(hoveredTab, continuousPos);
+          }
+        });
+
+        function finishPointer(e) {
+          if (!isPointerDown) return;
+          const rect = navInner.getBoundingClientRect();
+          const tabWidth = rect.width / 3;
+          const clickedTab = Math.max(0, Math.min(2, Math.floor((e.clientX - rect.left) / tabWidth)));
+          isPointerDown = false;
+          scrubbing = false;
+          navPill.classList.remove('scrubbing');
+          setTab(clickedTab, clickedTab);
+        }
+
+        navInner.addEventListener('pointerup', finishPointer);
+        navInner.addEventListener('pointercancel', () => {
+          isPointerDown = false;
+          scrubbing = false;
+          navPill.classList.remove('scrubbing');
+          setTab(activeTab, activeTab);
+        });
+
+        // --- 2. Live Banner Carousel ---
+        const track = document.getElementById('carousel-track');
+        const dotsWrap = document.getElementById('carousel-dots');
+        const viewport = document.getElementById('carousel-viewport');
+        let banners = [{ image: DEFAULT_BANNER, text: "", paragraph: "", link: "", promo: "no" }];
+        let bannerIdx = 0;
+        let autoTimer = null;
+
+        function renderBanners() {
+          track.innerHTML = "";
+          dotsWrap.innerHTML = "";
+
+          banners.forEach((b, i) => {
+            const slide = document.createElement('div');
+            slide.className = 'banner-slide';
+
+            const img = document.createElement('img');
+            img.src = b.image || DEFAULT_BANNER;
+            img.alt = b.text || 'ଓଡ଼ିଆ ଭାଷା';
+            img.onerror = () => { img.src = DEFAULT_BANNER; };
+            slide.appendChild(img);
+
+            if (String(b.promo).toLowerCase() === 'yes' && b.link && isUrlAllowed(b.link)) {
+              const a = document.createElement('a');
+              a.href = b.link;
+              a.className = 'banner-promo-btn';
+              a.textContent = 'ଅଧିକ ଜାଣନ୍ତୁ';
+              if (!b.link.startsWith('odiabhasa://')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+              }
+              slide.appendChild(a);
+            }
+
+            if (b.text || b.paragraph) {
+              const overlay = document.createElement('div');
+              overlay.className = 'banner-overlay';
+              if (b.text) {
+                const h = document.createElement('p');
+                h.className = 'banner-caption';
+                h.textContent = b.text;
+                overlay.appendChild(h);
+              }
+              if (b.paragraph) {
+                const p = document.createElement('p');
+                p.className = 'banner-para';
+                p.textContent = b.paragraph;
+                overlay.appendChild(p);
+              }
+              slide.appendChild(overlay);
+            }
+
+            track.appendChild(slide);
+
+            const dot = document.createElement('button');
+            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+            dot.ariaLabel = 'Banner ' + (i + 1);
+            dot.onclick = () => goToBanner(i);
+            dotsWrap.appendChild(dot);
+          });
+
+          goToBanner(0);
+        }
+
+        function goToBanner(idx) {
+          bannerIdx = (idx + banners.length) % banners.length;
+          track.style.transform = `translateX(calc(-${bannerIdx * 100}% - ${bannerIdx * 16}px))`;
+          Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === bannerIdx));
+
+          clearTimeout(autoTimer);
+          if (banners.length > 1) {
+            const delayMs = String(banners[bannerIdx].promo).toLowerCase() === 'yes' ? 10000 : 6000;
+            autoTimer = setTimeout(() => goToBanner(bannerIdx + 1), delayMs);
+          }
+        }
+
+        // Touch swipe for carousel
+        let touchStartX = 0;
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.touches[0].clientX;
+          clearTimeout(autoTimer);
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40 && banners.length > 1) {
+            goToBanner(dx < 0 ? bannerIdx + 1 : bannerIdx - 1);
+          } else {
+            goToBanner(bannerIdx);
+          }
+        }, { passive: true });
+
+        fetch(BANNER_JSON_URL)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && Array.isArray(data.banners)) {
+              const valid = data.banners.filter(b => isBannerValid(b.start, b.end));
+              if (valid.length > 0) {
+                banners = valid;
+                renderBanners();
+              }
+            }
+          })
+          .catch(() => {});
+
+        // --- 3. Live Marquee Quote ---
+        const todayDayOfWeek = new Date().getDay() + 1; // Matches Kotlin Calendar.DAY_OF_WEEK (1=Sun..7=Sat)
+        fetch(MARQUEE_JSON_URL)
+          .then(r => r.ok ? r.json() : null)
+          .then(cfg => {
+            if (cfg && String(cfg.show).toLowerCase() === 'yes' && cfg.quotes) {
+              const quote = cfg.quotes[String(todayDayOfWeek)] || "";
+              if (quote) {
+                document.getElementById('marquee-text').textContent = quote;
+                document.getElementById('marquee-box').classList.remove('hidden');
+              }
+            }
+          })
+          .catch(() => {});
+
+        // --- 4. Live Daily Quiz Bulb & Dialog ---
+        const quizBtn = document.getElementById('quiz-bulb-btn');
+        const quizModal = document.getElementById('quiz-modal');
+        const quizBody = document.getElementById('quiz-card-body');
+
+        fetch(QUIZ_JSON_URL)
+          .then(r => r.ok ? r.json() : null)
+          .then(async cfg => {
+            if (!cfg || String(cfg.showQuestions).toLowerCase() !== 'yes') return;
+            const exp = parseCustomDate(cfg.expirationTime);
+            if (exp && new Date() >= exp) return;
+
+            const link = cfg.dailyLinks && cfg.dailyLinks[String(todayDayOfWeek)];
+            if (!link) return;
+
+            const qRes = await fetch(link);
+            if (!qRes.ok) return;
+            const qData = await qRes.json();
+            const questions = qData.questions || [];
+            if (!questions.length) return;
+
+            const todayKey = new Date().toISOString().slice(0, 10);
+            const savedDate = localStorage.getItem('quiz_date');
+            const savedVer = Number(localStorage.getItem('quiz_ver') || -1);
+            let solved = savedDate === todayKey && savedVer === (cfg.version || 1);
+            let savedScore = Number(localStorage.getItem('quiz_score') || 0);
+
+            if (solved) quizBtn.classList.add('solved');
+            quizBtn.classList.remove('hidden');
+
+            let qIdx = 0;
+            let score = 0;
+            let locked = false;
+
+            function renderResult(finalScore) {
+              quizBody.innerHTML = `
+                <h3 class="quiz-title">ଦୈନିକ କୁଇଜ୍</h3>
+                <span class="material-symbols-rounded" style="font-size:64px;color:#FF9800;margin:8px 0;">lightbulb</span>
+                <div style="font-size:17px;color:#64748b;">ଆପଣଙ୍କ ସ୍କୋର</div>
+                <div style="font-size:36px;font-weight:900;color:var(--primary);margin:6px 0 14px 0;">
+                  ${toOdiaNum(finalScore)}/${toOdiaNum(questions.length)}
+                </div>
+                <button class="quiz-btn-primary" id="quiz-replay">ପୁଣି ଖେଳନ୍ତୁ</button>
+                <br>
+                <button class="quiz-btn-text" id="quiz-close">ବନ୍ଦ କରନ୍ତୁ</button>
+              `;
+              document.getElementById('quiz-replay').onclick = () => {
+                qIdx = 0; score = 0; locked = false; renderQuestion();
+              };
+              document.getElementById('quiz-close').onclick = () => quizModal.classList.add('hidden');
+            }
+
+            function renderQuestion() {
+              const q = questions[qIdx];
+              quizBody.innerHTML = `
+                <h3 class="quiz-title">ଦୈନିକ କୁଇଜ୍</h3>
+                <div class="quiz-counter">ପ୍ରଶ୍ନ ${toOdiaNum(qIdx + 1)}/${toOdiaNum(questions.length)}</div>
+                <p class="quiz-question"></p>
+                <div id="quiz-opts"></div>
+              `;
+              quizBody.querySelector('.quiz-question').textContent = q.question;
+              const optsWrap = document.getElementById('quiz-opts');
+
+              (q.options || []).forEach((optText, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = optText;
+                btn.onclick = () => {
+                  if (locked) return;
+                  locked = true;
+                  const allBtns = optsWrap.querySelectorAll('.quiz-option');
+                  if (i === q.answerIndex) {
+                    score++;
+                    btn.classList.add('correct');
+                  } else {
+                    btn.classList.add('wrong');
+                    if (allBtns[q.answerIndex]) allBtns[q.answerIndex].classList.add('correct');
+                  }
+                  setTimeout(() => {
+                    if (qIdx < questions.length - 1) {
+                      qIdx++;
+                      locked = false;
+                      renderQuestion();
+                    } else {
+                      localStorage.setItem('quiz_date', todayKey);
+                      localStorage.setItem('quiz_ver', String(cfg.version || 1));
+                      localStorage.setItem('quiz_score', String(score));
+                      solved = true;
+                      savedScore = score;
+                      quizBtn.classList.add('solved');
+                      renderResult(score);
+                    }
+                  }, 1100);
+                };
+                optsWrap.appendChild(btn);
+              });
+            }
+
+            quizBtn.onclick = () => {
+              quizModal.classList.remove('hidden');
+              if (solved) {
+                renderResult(savedScore);
+              } else {
+                qIdx = 0; score = 0; locked = false;
+                renderQuestion();
+              }
+            };
+
+            quizModal.addEventListener('click', (e) => {
+              if (e.target === quizModal) quizModal.classList.add('hidden');
+            });
+          })
+          .catch(() => {});
       })();
     </script>
 
-<script>
-(function () {
-  if (!/Android/i.test(navigator.userAgent)) return;
+    <!-- ANDROID INTENT REDIRECT (Preserves query parameters like ?HOME, ?SWARA, ?BAHI=...) -->
+    <script>
+    (function () {
+      if (!/Android/i.test(navigator.userAgent)) return;
 
-  window.location.href =
-    "intent://open#Intent;scheme=odiabhasa;package=in.sandeep.odiabhasa;end";
-})();
-</script>
+      window.location.href =
+        "intent://open" + window.location.search + "#Intent;scheme=odiabhasa;package=in.sandeep.odiabhasa;end";
+    })();
+    </script>
 
 </body>
 </html>
