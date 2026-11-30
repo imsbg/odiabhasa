@@ -5,101 +5,161 @@ export async function onRequest(context) {
   // 1. Default App Metadata
   let newTitle = "ଓଡ଼ିଆ ଭାଷା ଆପ୍";
   let newDesc = "ଆମ ଭାଷା, ଆମ ପରିଚୟ | ଓଡ଼ିଆ ଶିଖିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍";
-  let newImage = "https://imsbg.github.io/odiabhasa/images/app.png"; // Default Logo
+  let newImage = "https://imsbg.github.io/odiabhasa/images/app.png";
 
-  // 2. Static Menu Titles (Your existing list)
+  // 2. Complete Uppercase Route Map (All Odia Names)
   const titleMap = {
-      "Swara": "ସ୍ଵରବର୍ଣ୍ଣ",
-      "Byanjana": "ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ",
-      "Sankhya": "୧ ରୁ ୧୦୦ ପର୍ଯ୍ୟନ୍ତ ସଂଖ୍ୟା",
-      "Yukta": "ଯୁକ୍ତାକ୍ଷର ",
-      "Barna_Parichaya": "ବର୍ଣ୍ଣ ପରିଚୟ",
-      "Matra": "ମାତ୍ରା",
-      "Phala": "ଫଳା",
-      "Bahi": "ଓଡ଼ିଆ ବହି ",
-      "Book_Reader": "ବହି ପଢିବା ",
-      "Menu": "ମେନୁ ",
-      "About": "ଆପ୍ ବିଷୟ ଖୋଲିବା ",
-      "History_Odisha": "ଓଡ଼ିଶାର ଇତିହାସ ",
-      "History_Lang": "ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ ",
-      "Lipyantara": "ଲିପ୍ୟନ୍ତର ",
-      "Odia_Calendar": "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର ",
-      "SCHOOL_BOOKS": "ବିଦ୍ୟାଳୟ ପୁସ୍ତକ ",
-      "MADHU_BARNABODHA": "ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ ",
-      "WRITING": "ଓଡ଼ିଆ ଅକ୍ଷର ଲେଖି ଶିଖିବା"
+    // Main
+    HOME: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
+    MENU: "ମେନୁ",
+    ABOUT: "ଆପ୍ ବିଷୟରେ",
+    ODIA_CALENDAR: "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର",
+    HARMONIUM: "ହାରମୋନିୟମ୍",
+
+    // Odia Learning
+    SWARA: "ସ୍ୱରବର୍ଣ୍ଣ",
+    BYANJANA: "ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ",
+    SANKHYA: "୧ ରୁ ୧୦୦ ପର୍ଯ୍ୟନ୍ତ ସଂଖ୍ୟା",
+    YUKTA: "ଯୁକ୍ତାକ୍ଷର",
+    MATRA: "ମାତ୍ରା",
+    PHALA: "ଫଳା",
+    BARNA_PARICHAYA: "ବର୍ଣ୍ଣ ପରିଚୟ",
+    MADHU_BARNABODHA: "ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ",
+    WRITING: "ଓଡ଼ିଆ ଅକ୍ଷର ଲେଖି ଶିଖନ୍ତୁ",
+
+    // School Books
+    SCHOOL_BOOKS: "ବିଦ୍ୟାଳୟ ବହି",
+    CLASS_1: "ପ୍ରଥମ ଶ୍ରେଣୀ ବହି",
+    CLASS_2: "ଦ୍ୱିତୀୟ ଶ୍ରେଣୀ ବହି",
+    CLASS_3: "ତୃତୀୟ ଶ୍ରେଣୀ ବହି",
+    CLASS_4: "ଚତୁର୍ଥ ଶ୍ରେଣୀ ବହି",
+    CLASS_5: "ପଞ୍ଚମ ଶ୍ରେଣୀ ବହି",
+    CLASS_6: "ଷଷ୍ଠ ଶ୍ରେଣୀ ବହି",
+    CLASS_7: "ସପ୍ତମ ଶ୍ରେଣୀ ବହି",
+    CLASS_8: "ଅଷ୍ଟମ ଶ୍ରେଣୀ ବହି",
+    CLASS_9: "ନବମ ଶ୍ରେଣୀ ବହି",
+    CLASS_10: "ଦଶମ ଶ୍ରେଣୀ ବହି",
+
+    // Ganita & Utilities
+    GANITA: "କୁନି ଗଣିତ",
+    GAMES_CATEGORY: "ଖେଳ ବିଭାଗ",
+    LEARNING_CATEGORY: "ଶିକ୍ଷା ବିଭାଗ",
+    UTILITY_CATEGORY: "ଉପଯୋଗିତା ବିଭାଗ",
+    LEARNING_PANIKIA: "ପଣିକିଆ",
+    LEARNING_ORDINALS: "କ୍ରମବାଚକ ସଂଖ୍ୟା",
+    LEARNING_COUNTING: "ଗଣତି ଶିକ୍ଷା",
+    GAME_MATH_QUIZ: "ଗଣିତ ପ୍ରଶ୍ନୋତ୍ତର",
+    GAME_LOGIC: "ତର୍କ ଖେଳ",
+    GAME_WORD_PROBLEM: "ଶବ୍ଦ ସମସ୍ୟା",
+    GAME_SUDOKU: "ସୁଡୋକୁ ଖେଳ",
+    GAME_FTMN: "ନମ୍ବର ଖେଳ",
+    GAME_SLIDING_PUZZLE: "ସ୍ଲାଇଡିଂ ପଜଲ୍",
+    UTILITY_CALCULATOR: "କାଲକୁଲେଟର",
+    UTILITY_CONVERTER: "ୟୁନିଟ୍ କନଭର୍ଟର",
+    UTILITY_NUM_TO_TEXT: "ସଂଖ୍ୟାରୁ ଅକ୍ଷର",
+    UTILITY_DIGITAL_BAJARA: "ଡିଜିଟାଲ୍ ବଜାର",
+
+    // History, Culture & Library
+    HISTORY_ODISHA: "ଓଡ଼ିଶାର ଇତିହାସ",
+    HISTORY_LANG: "ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ",
+    LIPYANTARA: "ଲିପ୍ୟନ୍ତର",
+    ASA_JANIBA: "ଆସ ଜାଣିବା",
+    BAHI: "ପାଠାଗାର (ଓଡ଼ିଆ ବହି)",
+    PURUNA_BAHI: "ପୁରୁଣା ବହି",
+    BOOK_READER: "ବହି ପଢିବା"
   };
 
-  // 3. Logic: Check what kind of link this is
-
-  // CASE A: It is a specific Book (e.g., ?Bahi=amagouraba)
-  if (params.has('Bahi') && params.get('Bahi') !== '') {
-      const bookId = params.get('Bahi');
-      
-      try {
-          // Construct the URL to your JSON file
-          // Pattern: https://sbgb.pages.dev/ବହି/ଖାତା/[bookId].json
-          const jsonUrl = `https://sbgb.pages.dev/ବହି/ଖାତା/${bookId}.json`;
-          
-          // Fetch the book details
-          const bookRes = await fetch(jsonUrl);
-          
-          if (bookRes.ok) {
-              const bookData = await bookRes.json();
-              
-              // Set dynamic metadata from JSON
-              newTitle = bookData.title; // e.g. "ଆମ ଗୌରବ"
-              newDesc = `ଲେଖକ: ${bookData.author} | ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ପଢ଼ନ୍ତୁ`;
-              
-              if (bookData.coverpage) {
-                  newImage = bookData.coverpage; // e.g. "https://sbgb.pages.dev/.../amagouraba.jpg"
-              }
-          }
-      } catch (err) {
-          // If fetch fails, keep default values or generic "Odia Book" title
-          newTitle = "ଓଡ଼ିଆ ବହି";
-      }
-  } 
-  // CASE B: It is a static category (e.g., ?Swara)
-  else {
-      // Get the key from the query string (e.g., "Swara")
-      let queryKey = url.search.substring(1);
-      if (queryKey.includes('=')) {
-          queryKey = queryKey.split('=')[0];
-      }
-
-      if (titleMap[queryKey]) {
-          newTitle = titleMap[queryKey];
-          newDesc = newTitle + " ଦେଖିବା ପାଇଁ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ";
-      }
+  // Helper to get BAHI book ID regardless of casing (?BAHI=id or ?Bahi=id)
+  let bookId = "";
+  for (const [k, v] of params.entries()) {
+    if (k.toUpperCase() === "BAHI" && v.trim() !== "") {
+      bookId = v.trim();
+      break;
+    }
   }
 
-  // 4. Transform the HTML
+  // CASE A: Specific Book (?BAHI=amagouraba or ?Bahi=amagouraba)
+  if (bookId) {
+    try {
+      const jsonUrl = `https://sbgb.pages.dev/ବହି/ଖାତା/${encodeURIComponent(bookId)}.json`;
+      const bookRes = await fetch(jsonUrl);
+
+      if (bookRes.ok) {
+        const bookData = await bookRes.json();
+        newTitle = bookData.title || "ଓଡ଼ିଆ ବହି";
+        newDesc = bookData.author
+          ? `ଲେଖକ: ${bookData.author} | ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ପଢ଼ନ୍ତୁ`
+          : "ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ପଢ଼ନ୍ତୁ";
+
+        if (bookData.coverpage) {
+          newImage = bookData.coverpage;
+        }
+      } else {
+        newTitle = "ଓଡ଼ିଆ ବହି";
+      }
+    } catch (err) {
+      newTitle = "ଓଡ଼ିଆ ବହି";
+    }
+  }
+  // CASE B: Static Category (?HOME, ?SWARA, ?CLASS_1, ?GANITA, etc.)
+  else if (url.search.length > 1) {
+    const rawKey = url.search.substring(1).split("&")[0].split("=")[0];
+    const queryKey = decodeURIComponent(rawKey).toUpperCase();
+
+    if (titleMap[queryKey]) {
+      newTitle = titleMap[queryKey];
+      newDesc = `${newTitle} ଦେଖିବା ପାଇଁ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ`;
+    }
+  }
+
+  // Transform HTML Metadata
   const response = await context.next();
 
   return new HTMLRewriter()
-    // Update Title
-    .on('title', {
-      element(e) { e.setInnerContent(newTitle + " | ଓଡ଼ିଆ ଭାଷା"); }
+    .on("title", {
+      element(e) {
+        e.setInnerContent(`${newTitle} | ଓଡ଼ିଆ ଭାଷା`);
+      }
     })
-    // Update Open Graph Tags (Facebook, WhatsApp, LinkedIn)
+    .on('meta[name="description"]', {
+      element(e) {
+        e.setAttribute("content", newDesc);
+      }
+    })
     .on('meta[property="og:title"]', {
-      element(e) { e.setAttribute("content", newTitle); }
+      element(e) {
+        e.setAttribute("content", newTitle);
+      }
     })
     .on('meta[property="og:description"]', {
-      element(e) { e.setAttribute("content", newDesc); }
+      element(e) {
+        e.setAttribute("content", newDesc);
+      }
     })
     .on('meta[property="og:image"]', {
-      element(e) { e.setAttribute("content", newImage); }
+      element(e) {
+        e.setAttribute("content", newImage);
+      }
     })
-    // Update Twitter Cards
+    .on('meta[property="og:url"]', {
+      element(e) {
+        e.setAttribute("content", url.toString());
+      }
+    })
     .on('meta[name="twitter:title"]', {
-      element(e) { e.setAttribute("content", newTitle); }
+      element(e) {
+        e.setAttribute("content", newTitle);
+      }
     })
     .on('meta[name="twitter:description"]', {
-      element(e) { e.setAttribute("content", newDesc); }
+      element(e) {
+        e.setAttribute("content", newDesc);
+      }
     })
     .on('meta[name="twitter:image"]', {
-      element(e) { e.setAttribute("content", newImage); }
+      element(e) {
+        e.setAttribute("content", newImage);
+      }
     })
     .transform(response);
 }
