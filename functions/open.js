@@ -24,8 +24,9 @@ export async function onRequest(context) {
       "History_Lang": "ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ ",
       "Lipyantara": "ଲିପ୍ୟନ୍ତର ",
       "Odia_Calendar": "ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର ",
-      "Madhu_Barnabodha": "ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ ",
-      "Writing": "ଓଡ଼ିଆ ଅକ୍ଷର ଲେଖି ଶିଖିବା"
+      "SCHOOL_BOOKS": "ବିଦ୍ୟାଳୟ ପୁସ୍ତକ ",
+      "MADHU_BARNABODHA": "ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ ",
+      "WRITING": "ଓଡ଼ିଆ ଅକ୍ଷର ଲେଖି ଶିଖିବା"
   };
 
   // 3. Logic: Check what kind of link this is
