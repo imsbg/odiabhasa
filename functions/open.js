@@ -7,7 +7,7 @@ export async function onRequest(context) {
   let newDesc = "ଆମ ଭାଷା, ଆମ ପରିଚୟ | ଓଡ଼ିଆ ଶିଖିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଆପ୍";
   let newImage = "https://imsbg.github.io/odiabhasa/images/app.png";
 
-  // 2. Complete Uppercase Route Map (All Odia Names)
+  // 2. Complete Route Map (?Bahi + all uppercase routes)
   const titleMap = {
     // Main
     HOME: "ମୁଖ୍ୟ ପୃଷ୍ଠା",
@@ -49,8 +49,8 @@ export async function onRequest(context) {
     LEARNING_ORDINALS: "କ୍ରମବାଚକ ସଂଖ୍ୟା",
     LEARNING_COUNTING: "ଗଣତି ଶିକ୍ଷା",
     GAME_MATH_QUIZ: "ଗଣିତ ପ୍ରଶ୍ନୋତ୍ତର",
-    GAME_LOGIC: "ତର୍କ ଖେଳ",
-    GAME_WORD_PROBLEM: "ଶବ୍ଦ ସମସ୍ୟା",
+    GAME_LOGIC: "ନିଖୋଜ ସଂଖ୍ୟା",
+    GAME_WORD_PROBLEM: "ଗାଣିତିକ କାହାଣୀ",
     GAME_SUDOKU: "ସୁଡୋକୁ ଖେଳ",
     GAME_FTMN: "ନମ୍ବର ଖେଳ",
     GAME_SLIDING_PUZZLE: "ସ୍ଲାଇଡିଂ ପଜଲ୍",
@@ -64,22 +64,15 @@ export async function onRequest(context) {
     HISTORY_LANG: "ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ",
     LIPYANTARA: "ଲିପ୍ୟନ୍ତର",
     ASA_JANIBA: "ଆସ ଜାଣିବା",
-    BAHI: "ପାଠାଗାର (ଓଡ଼ିଆ ବହି)",
+    Bahi: "ପାଠାଗାର (ଓଡ଼ିଆ ବହି)",
     PURUNA_BAHI: "ପୁରୁଣା ବହି",
     BOOK_READER: "ବହି ପଢିବା"
   };
 
-  // Helper to get BAHI book ID regardless of casing (?BAHI=id or ?Bahi=id)
-  let bookId = "";
-  for (const [k, v] of params.entries()) {
-    if (k.toUpperCase() === "BAHI" && v.trim() !== "") {
-      bookId = v.trim();
-      break;
-    }
-  }
+  // CASE A: Specific Book (?Bahi=amagouraba)
+  if (params.has("Bahi") && params.get("Bahi").trim() !== "") {
+    const bookId = params.get("Bahi").trim();
 
-  // CASE A: Specific Book (?BAHI=amagouraba or ?Bahi=amagouraba)
-  if (bookId) {
     try {
       const jsonUrl = `https://sbgb.pages.dev/ବହି/ଖାତା/${encodeURIComponent(bookId)}.json`;
       const bookRes = await fetch(jsonUrl);
@@ -88,8 +81,8 @@ export async function onRequest(context) {
         const bookData = await bookRes.json();
         newTitle = bookData.title || "ଓଡ଼ିଆ ବହି";
         newDesc = bookData.author
-          ? `ଲେଖକ: ${bookData.author} | ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ପଢ଼ନ୍ତୁ`
-          : "ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ପଢ଼ନ୍ତୁ";
+          ? `ଲେଖକ: ${bookData.author} | ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ${newTitle} ବହି ପଢ଼ନ୍ତୁ`
+          : `ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ${newTitle} ବହି ପଢ଼ନ୍ତୁ`;
 
         if (bookData.coverpage) {
           newImage = bookData.coverpage;
@@ -101,14 +94,14 @@ export async function onRequest(context) {
       newTitle = "ଓଡ଼ିଆ ବହି";
     }
   }
-  // CASE B: Static Category (?HOME, ?SWARA, ?CLASS_1, ?GANITA, etc.)
+  // CASE B: Static Category (?Bahi, ?HOME, ?SWARA, ?CLASS_1, etc.)
   else if (url.search.length > 1) {
-    const rawKey = url.search.substring(1).split("&")[0].split("=")[0];
-    const queryKey = decodeURIComponent(rawKey).toUpperCase();
+    const rawKey = decodeURIComponent(url.search.substring(1).split("&")[0].split("=")[0]);
+    const matchedTitle = titleMap[rawKey];
 
-    if (titleMap[queryKey]) {
-      newTitle = titleMap[queryKey];
-      newDesc = `${newTitle} ଦେଖିବା ପାଇଁ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ`;
+    if (matchedTitle) {
+      newTitle = matchedTitle;
+      newDesc = `ଓଡ଼ିଆ ଭାଷା ଆପ୍ ରେ ${newTitle} ଦେଖିବା ପାଇଁ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ`;
     }
   }
 
