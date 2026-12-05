@@ -1,12 +1,12 @@
 {
-  "version": 29,
+  "version": 30,
   "banners": [ 
-    {
-      "image": "https://imsbg.github.io/odiabhasa/images/banner/nuu.jpg",
+            {
+      "image": "https://i.ibb.co/pvr6yKcr/image.jpg",
       "text": "",
       "paragraph": "",
       "link": "https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa",
       "promo": "yes"
-    }
+    },
   ]
 }
