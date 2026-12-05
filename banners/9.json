@@ -1,6 +1,13 @@
 {
-  "version": 29,
+  "version": 30,
   "banners": [ 
+            {
+      "image": "https://i.ibb.co/pvr6yKcr/image.jpg",
+      "text": "",
+      "paragraph": "",
+      "link": "https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa",
+      "promo": "yes"
+    },
        {
   "image": "https://i.ibb.co/nMH9Lnbq/aj-janabahana.png",
   "text": "",
