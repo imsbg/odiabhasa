@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 33,
   "banners": [ 
       
 
@@ -56,6 +56,6 @@
   "paragraph": "",
   "link": "https://odiabhasa.pages.dev/whatsapp",
   "promo": "yes"
-},
+}
   ]
 }
