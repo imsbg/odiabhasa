@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Odia Bhasa App on WhatsApp</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+        }
+        h2 {
+            color: #1f2c34;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        p {
+            color: #54656f;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .whatsapp-btn:hover {
+            background-color: #1ebe57;
+        }
+        .whatsapp-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>ଓଡ଼ିଆ ଭାଷା ଆପ୍</h2>
+        <p>ଆପଣଙ୍କୁ ହ୍ୱାଟ୍ସଆପ୍ କୁ ପଠାଯାଉଛି...<br>ଯଦି ଆପେ ଆପେ ନ ଖୋଲେ, ତେବେ ତଳେ ଥିବା ବଟନ୍ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ।</p>
+        
+        <!-- Fallback Button -->
+        <a id="wa-link" href="#" class="whatsapp-btn">Share on WhatsApp</a>
+    </div>
+
+    <script>
+        // Using template literals (backticks) to preserve the exact format and line breaks
+        const message = `ଆମ ଭାଷା, ଆମ ପରିଚୟ - 'ଓଡ଼ିଆ ଭାଷା ଆପ୍' (Odia Bhasa App) !
+
+ଓଡ଼ିଆ ଭାଷା, ସାହିତ୍ୟ, ସଂସ୍କୃତି ଏବଂ ଓଡ଼ିଶାର ସାଧାରଣ ଜ୍ଞାନ ବିଷୟରେ ଜାଣିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଓ ସହଜ ମାଧ୍ୟମ । ଛାତ୍ରଛାତ୍ରୀଙ୍କଠାରୁ ଆରମ୍ଭ କରି ବୟସ୍କମାନଙ୍କ ପର୍ଯ୍ୟନ୍ତ, ସମସ୍ତଙ୍କ ପାଇଁ ଏହି ଆପ୍‌ଟି ବେଶ୍ ଉପଯୋଗୀ ।
+
+ଏହି ଆପ୍‌ରେ କ'ଣ କ'ଣ ସୁବିଧା ରହିଛି ?
+• ବର୍ଣ୍ଣମାଳା : ଓଡ଼ିଆ ସ୍ୱରବର୍ଣ୍ଣ, ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ, ମାତ୍ରା, ଫଳା, ଓ ଯୁକ୍ତାକ୍ଷର - ଉଦାହରଣ ଶବ୍ଦ ଓ ବାକ୍ୟ ସହିତ ।
+• ବିଦ୍ୟାଳୟ ପାଠ୍ୟପୁସ୍ତକ: ପ୍ରଥମରୁ ଦଶମ ଶ୍ରେଣୀ ପର୍ଯ୍ୟନ୍ତ ବିଭିନ୍ନ ପାଠ୍ୟପୁସ୍ତକ, ପ୍ରବନ୍ଧ ଓ ଚିଠି ଲିଖନ ।
+• ଗଣିତ ଓ ରୂପାନ୍ତରକ: ପଣିକିଆ, ଏକକ ରୂପାନ୍ତରକ ଏବଂ ସଂଖ୍ୟାକୁ ଓଡ଼ିଆ ଶବ୍ଦରେ ପରିଣତ କରିବାର ସୁବିଧା ।
+• ଆସ ଜାଣିବା ( ସାଧାରଣ ଜ୍ଞାନ): ଓଡ଼ିଶାର ୩୦ଟି ଜିଲ୍ଲା ଓ ୩୧୪ଟି ବ୍ଲକ୍, ନଦୀ, ବନ୍ଧ, ଜଳପ୍ରପାତ, ମନ୍ଦିର ଓ ଐତିହ୍ୟ ସ୍ଥଳୀ, ଜି.ଆଇ. ଟ୍ୟାଗ୍ ପ୍ରାପ୍ତ ଦ୍ରବ୍ୟ, ବରପୁତ୍ର ଓ ସାହିତ୍ୟିକ, ସ୍ୱାଧୀନତା ସଂଗ୍ରାମୀ, ବାରମାସ ତେର ପର୍ବ, ପାରମ୍ପରିକ ଖାଦ୍ୟ, ପିଠାପଣା, ନୃତ୍ୟ-ସଙ୍ଗୀତ, ଯାନବାହନ ଏବଂ ୧୯୭୧ରୁ ୨୦୨୬ ପର୍ଯ୍ୟନ୍ତ ବାତ୍ୟାର ଇତିହାସ ।
+• ଓଡ଼ିଶା ଆଦିବାସୀ ଭାଷା ଏବଂ ଅଭିଧାନ: ଓଡ଼ିଶାର ବିଭିନ୍ନ ଆଦିବାସୀ ଭାଷା ଓ ଶବ୍ଦକୋଷ ଜାଣିବାର ବିଶେଷ ବିଭାଗ ।
+• ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର (୨୦୨୭): ଆଗାମୀ ୨୦୨୭ ମସିହାର ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ପଞ୍ଜିକା ଓ ପର୍ବପର୍ବାଣି ସୂଚୀ ।
+• ଇତ୍ୟାଦି, ଇତ୍ୟାଦି
+
+ଆଜି ହିଁ ଏହି ଆପ୍‌ଟିକୁ ଡାଉନଲୋଡ୍ କରନ୍ତୁ ଏବଂ ଓଡ଼ିଆ ଭାଷାର ପ୍ରଚାର ଓ ପ୍ରସାର ପାଇଁ ଆପଣଙ୍କ ବନ୍ଧୁ ଓ ପରିବାର ସହ ସେୟାର କରନ୍ତୁ ।
+
+ଆପ୍ ଡାଉନଲୋଡ୍ ଲିଙ୍କ୍:https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa
+
+ଆଗରୁ ଆପ୍ ଅଛି - https://odiabhasa.pages.dev/open`;
+
+        // Encode the message so special characters, Odia script, and line breaks work in a URL
+        const encodedMessage = encodeURIComponent(message);
+        
+        // Create the WhatsApp Universal Link
+        const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
+
+        // Set the URL to the fallback button
+        document.getElementById('wa-link').href = whatsappUrl;
+
+        // Automatically redirect when the page loads
+        window.onload = function() {
+            window.location.replace(whatsappUrl);
+        };
+    </script>
+
+</body>
+</html>
