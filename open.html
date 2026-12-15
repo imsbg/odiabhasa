@@ -1922,6 +1922,27 @@
           .catch(() => {});
       })();
     </script>
+<script>
+(function () {
+  const ua = navigator.userAgent || "";
 
+  // Stop ALL crawlers (including Googlebot Smartphone) from redirecting
+  if (/bot|crawl|spider|slurp|googlebot|bingbot|yandex/i.test(ua)) return;
+
+  const pkg = "in.sandeep.odiabhasa";
+  const storeUrl = `https://play.google.com/store/apps/details?id=${pkg}`;
+
+  if (/android/i.test(ua)) {
+    window.location.replace(
+      `intent://open#Intent;scheme=odiabhasa;package=${pkg};S.browser_fallback_url=${encodeURIComponent(storeUrl)};end`
+    );
+  } else if (/iPad|iPhone|iPod/.test(ua)) {
+    window.location.href = "odiabhasa://open";
+    setTimeout(() => {
+      if (!document.hidden) window.location.replace(storeUrl);
+    }, 1500);
+  }
+})();
+</script>
 </body>
 </html>
