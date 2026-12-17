@@ -761,5 +761,35 @@
 
     });
 </script>
+         <script>
+(function () {
+  const ua = navigator.userAgent || "";
+
+  // Exclude search engine crawlers
+  if (/bot|crawl|spider|slurp|googlebot|bingbot|yandex/i.test(ua)) return;
+
+  const pkg = "in.sandeep.odiabhasa";
+  const deepLink = "odiabhasa://open";
+  const storeUrl = `https://play.google.com/store/apps/details?id=${pkg}`;
+
+  // Android
+  if (/Android/i.test(ua)) {
+    window.location.replace(
+      `intent://open#Intent;scheme=odiabhasa;package=${pkg};S.browser_fallback_url=${encodeURIComponent(storeUrl)};end`
+    );
+  }
+
+  // iOS
+  else if (/iPhone|iPad|iPod/i.test(ua)) {
+    window.location.href = deepLink;
+
+    setTimeout(function () {
+      if (!document.hidden) {
+        window.location.replace(storeUrl);
+      }
+    }, 2000);
+  }
+})();
+</script>
 </body>
 </html>
