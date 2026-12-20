@@ -1,9 +1,9 @@
 {
-  "version": 33,
+  "version": 34,
   "banners": [ 
       
 
-     {
+{
   "image": "https://imsbg.github.io/odiabhasa/images/banner/obdaypromo.jpg",
   "text": "",
   "paragraph": "",
@@ -49,13 +49,6 @@
       "paragraph": "କୋଣାର୍କ ମନ୍ଦିରର ଐତିହାସିକ ରଥଚକର କାରୁକାର୍ଯ୍ୟ।",
       "link": "",
       "promo": "no"
-    },
-               {
-  "image": "https://imsbg.github.io/odiabhasa/images/banner/obshare2026.jpg",
-  "text": "",
-  "paragraph": "",
-  "link": "https://odiabhasa.pages.dev/whatsapp",
-  "promo": "yes"
-}
+    }
   ]
 }
