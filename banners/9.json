@@ -1,14 +1,16 @@
 {
-  "version": 32,
+  "version": 33,
   "banners": [ 
 
 
            {
-  "image": "https://imsbg.github.io/odiabhasa/images/banner/obshare2026.jpg",
+  "image": "https://imsbg.github.io/odiabhasa/images/banner/hny2027.jpg",
   "text": "",
   "paragraph": "",
-  "link": "https://odiabhasa.pages.dev/whatsapp",
-  "promo": "yes"
+  "link": "",
+  "promo": "no",
+  "start": "01-01-2027 12:01",
+  "end": "02-12-2026 23:59"
 },
        {
   "image": "https://i.ibb.co/nMH9Lnbq/aj-janabahana.png",
