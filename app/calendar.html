@@ -28,6 +28,7 @@
     <link rel="icon" type="image/png" href="https://imsbg.github.io/odiabhasa/images/app.png">
     <link rel="apple-touch-icon" href="https://imsbg.github.io/odiabhasa/images/app.png">
 
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -122,7 +123,7 @@
 
         .m-tithi, .m-event-tag, .p-cell-bottom, .p-month-start-pill, .event-sub,
         .p-legend-box, .p-ekadashi-box, .panjika-label, .modal-desc, .hover-popover-sub,
-        .hover-popover-desc, .p-meta-left, .p-sun-table th {
+        .hover-popover-desc, .p-meta-left, .p-sun-table th, .info-card-body {
             font-family: var(--font-small);
         }
 
@@ -294,6 +295,73 @@
         .ekadashi-chip { background: var(--surface-variant); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid var(--opt1-primary); }
 
         /* ================= OPTION 2: TRADITIONAL PANJIKA STYLE ================= */
+        .panjika-subbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panjika-sub-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface);
+            padding: 4px;
+            border-radius: 100px;
+            border: 1.5px solid var(--panji-border);
+            box-shadow: var(--shadow-1);
+            gap: 4px;
+        }
+
+        .panji-sub-btn {
+            border: none;
+            background: transparent;
+            color: var(--on-surface-variant);
+            font-family: var(--font-heading);
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 6px 15px;
+            border-radius: 100px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.22s ease;
+        }
+        .panji-sub-btn .material-icons-round { font-size: 16px; }
+        .panji-sub-btn:hover { background: var(--panji-tint); color: var(--panji-crimson); }
+        .panji-sub-btn.active {
+            background: var(--panji-crimson);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(161, 24, 36, 0.25);
+        }
+        [data-theme="dark"] .panji-sub-btn:hover:not(.active) { color: #FF9EA6; }
+
+        .panjika-info-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 100px;
+            border: 1.5px solid var(--panji-border);
+            background: var(--surface);
+            color: var(--panji-crimson);
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-1);
+            transition: all 0.2s ease;
+        }
+        .panjika-info-btn .material-icons-round { font-size: 18px; }
+        .panjika-info-btn:hover { background: var(--panji-crimson); color: #FFFFFF; border-color: var(--panji-crimson); }
+        [data-theme="dark"] .panjika-info-btn { color: #FF9EA6; }
+        [data-theme="dark"] .panjika-info-btn:hover { color: #FFFFFF; }
+
         .odia-months-bar {
             display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
             gap: 6px; margin-bottom: 12px; padding: 8px 12px; background: var(--surface);
@@ -332,9 +400,14 @@
 
         .panjika-body { display: grid; grid-template-columns: 2.35fr 1fr; }
         .panjika-grid-scroll { overflow-x: auto; border-right: 2px solid var(--panji-crimson); }
-        .panjika-matrix { display: grid; min-width: 650px; width: 100%; background: var(--panji-paper); }
+        .panjika-matrix {
+            display: grid;
+            grid-template-columns: 88px repeat(var(--weeks, 5), minmax(88px, 1fr));
+            width: 100%;
+            background: var(--panji-paper);
+        }
 
-        .p-cell { border-right: 1px solid var(--panji-border); border-bottom: 1px solid var(--panji-border); min-height: 86px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: background 0.18s; }
+        .p-cell { border-right: 1px solid var(--panji-border); border-bottom: 1px solid var(--panji-border); min-height: 86px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: background 0.18s; min-width: 0; overflow: hidden; }
         .p-weekday-cell { font-family: var(--font-heading); background: var(--panji-tint); align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: 1.08rem; color: var(--panji-crimson); border-right: 2px solid var(--panji-crimson); }
         [data-theme="dark"] .p-weekday-cell { color: #FF9EA6; }
         .p-weekday-cell.is-sun { background: var(--panji-crimson); color: #FFFFFF; }
@@ -347,14 +420,14 @@
         .p-day-cell.is-festival:hover { filter: brightness(1.06); }
         .p-day-cell.is-today { outline: 3px solid var(--panji-gold); outline-offset: -3px; z-index: 2; }
 
-        .p-cell-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; line-height: 1.1; }
-        .p-greg-corner { color: var(--on-surface-variant); }
+        .p-cell-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; line-height: 1.1; gap: 2px; }
+        .p-greg-corner { color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .p-day-cell.is-festival .p-greg-corner { color: rgba(255, 255, 255, 0.92); }
         .p-big-num { text-align: center; font-size: 1.78rem; font-weight: 700; line-height: 1.15; color: var(--on-surface); margin: 2px 0; }
         .p-day-cell.is-sunday-row .p-big-num { color: var(--panji-crimson); }
         [data-theme="dark"] .p-day-cell.is-sunday-row .p-big-num { color: #FF8F98; }
         .p-day-cell.is-festival .p-big-num { color: #FFFFFF !important; }
-        .p-cell-bottom { text-align: center; font-size: 0.72rem; line-height: 1.3; color: var(--on-surface-variant); }
+        .p-cell-bottom { text-align: center; font-size: 0.72rem; line-height: 1.3; color: var(--on-surface-variant); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
         .p-day-cell.is-festival .p-cell-bottom { color: rgba(255, 255, 255, 0.96); font-weight: 700; }
 
         .panjika-sidebar { display: flex; flex-direction: column; background: var(--panji-paper); }
@@ -393,10 +466,35 @@
         .hover-popover-sub { font-size: 0.76rem; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: 3px; }
         .hover-popover-desc { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--outline); font-size: 0.74rem; color: var(--on-surface); line-height: 1.45; }
 
-        /* ================= DETAIL MODAL ================= */
+        /* ================= DETAIL & INFO MODALS ================= */
         .event-sheet-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(4px); display: none; z-index: 200; align-items: center; justify-content: center; padding: 16px; }
         .event-sheet-overlay.active { display: flex; }
         .event-sheet { background: var(--surface); width: 100%; max-width: 420px; border-radius: 24px; padding: 22px; box-shadow: var(--shadow-3); text-align: center; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--outline); }
+        .info-sheet { max-width: 480px; text-align: left; gap: 12px; }
+        .info-sheet-header { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--outline); }
+        .info-sheet-header .material-icons-round { color: var(--panji-crimson); font-size: 26px; }
+        [data-theme="dark"] .info-sheet-header .material-icons-round { color: #FF9EA6; }
+        .info-sheet-header h2 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--on-surface); }
+        .info-card {
+            background: var(--panji-tint);
+            border: 1px solid var(--panji-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        .info-card-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: var(--panji-crimson);
+            margin-bottom: 5px;
+        }
+        [data-theme="dark"] .info-card-title { color: #FF9EA6; }
+        .info-card-title .material-icons-round { font-size: 18px; }
+        .info-card-body { font-size: 0.86rem; line-height: 1.6; color: var(--on-surface); }
+
         .event-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center; margin: 0 auto 2px; font-size: 22px; }
         .modal-date { font-size: 0.9rem; color: var(--on-surface-variant); font-weight: 700; }
         .modal-title { font-family: var(--font-heading); font-size: 1.32rem; font-weight: 800; line-height: 1.35; }
@@ -413,17 +511,26 @@
         .btn-secondary { background: transparent; color: var(--on-surface); border: 1px solid var(--outline); padding: 8px; border-radius: 100px; font-family: var(--font-heading); font-weight: 700; cursor: pointer; font-size: 0.88rem; }
         .no-events { text-align: center; padding: 18px 8px; color: var(--on-surface-variant); font-size: 0.88rem; }
 
+        /* ================= RESPONSIVE & COMPACT MOBILE PANJIKA ================= */
         @media (max-width: 1024px) {
             .modern-layout, .panjika-body { grid-template-columns: 1fr; }
             .panjika-grid-scroll { border-right: none; border-bottom: 2px solid var(--panji-crimson); }
         }
+
         @media (max-width: 780px) {
             .panjika-meta-bar { grid-template-columns: 1fr; }
             .p-meta-left, .p-meta-center { border-right: none; border-bottom: 1px solid var(--panji-border); }
             .toolbar { justify-content: center; }
+            .panjika-matrix { grid-template-columns: 52px repeat(var(--weeks, 5), minmax(0, 1fr)); }
+            .panjika-grid-scroll { overflow-x: hidden; }
         }
+
         @media (max-width: 600px) {
-            .page-container { padding: 8px 10px 30px; }
+            .page-container { padding: 8px 8px 28px; }
+            .toolbar { padding: 8px 10px; gap: 8px; margin-bottom: 10px; }
+            .ui-opt-btn { font-size: 0.78rem; padding: 5px 11px; }
+
+            /* Modern Mobile */
             .modern-card { padding: 12px 8px; }
             .modern-title { font-size: 1.3rem; }
             .modern-days { gap: 3px; }
@@ -434,8 +541,78 @@
             .m-tithi, .m-event-tag { font-size: 0.62rem; }
             .m-sun-row { font-size: 0.56rem; gap: 3px; }
             .modern-weekdays div { font-size: 0.72rem; padding: 6px 2px; }
+
+            /* Panjika Subbar & Month Pills Mobile */
+            .panjika-subbar { gap: 6px; margin-bottom: 8px; }
+            .panji-sub-btn { font-size: 0.78rem; padding: 5px 11px; gap: 4px; }
+            .panji-sub-btn .material-icons-round { font-size: 14px; }
+            .panjika-info-btn { height: 32px; padding: 0 10px; font-size: 0.76rem; }
+            .panjika-info-btn .material-icons-round { font-size: 16px; }
+            .odia-months-bar { gap: 4px; padding: 6px; margin-bottom: 8px; }
+            .odia-m-btn { font-size: 0.75rem; padding: 4px 7px 5px; }
+
+            /* Panjika Compact Mobile (Top-to-Down Red Style, Fits Screen Like Gregorian) */
+            .panjika-frame { border-width: 2px; border-radius: 12px; }
+            .panjika-top-invocation { font-size: 0.7rem; padding: 4px 8px; }
+            .panjika-banner { font-size: 1.15rem; padding: 8px 10px; }
+
+            .p-meta-left {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3px 14px;
+                padding: 8px 12px;
+                font-size: 0.76rem;
+            }
+            .p-meta-center { padding: 8px 10px; }
+            .p-odia-month-big { font-size: 1.7rem; line-height: 1.4; padding: 0 6px 3px; }
+            .p-greg-sub { font-size: 0.84rem; }
+            .p-sankranti-range { font-size: 0.7rem; }
+            .p-meta-right { padding: 6px 10px; }
+            .p-sun-table { font-size: 0.7rem; }
+
+            .panjika-matrix {
+                grid-template-columns: 36px repeat(var(--weeks, 5), minmax(0, 1fr));
+            }
+            .p-cell {
+                min-height: 62px;
+                padding: 3px 2px;
+            }
+            .p-weekday-cell {
+                font-size: 0.68rem;
+                padding: 2px 1px;
+                border-right-width: 1.5px;
+            }
+            .p-cell-top {
+                font-size: 0.54rem;
+                gap: 1px;
+            }
+            .p-cell-top .moon-svg-wrap,
+            .p-cell-top svg {
+                width: 10px !important;
+                height: 10px !important;
+            }
+            .p-big-num {
+                font-size: 1.05rem;
+                line-height: 1.1;
+                margin: 1px 0;
+            }
+            .p-cell-bottom {
+                font-size: 0.53rem;
+                line-height: 1.15;
+                -webkit-line-clamp: 2;
+            }
+            .p-day-cell.is-today {
+                outline-width: 2px;
+                outline-offset: -2px;
+            }
+
+            .p-side-header { font-size: 0.92rem; padding: 7px 10px; }
+            .p-parba-list { padding: 8px 10px; max-height: 240px; }
+            .p-parba-row { font-size: 0.8rem; }
+
+            /* Modals Bottom Sheet on Mobile */
             .event-sheet-overlay { align-items: flex-end; padding: 0; }
-            .event-sheet { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 28px; }
+            .event-sheet { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 28px; max-width: 100%; }
         }
     </style>
 </head>
@@ -538,6 +715,24 @@
 
         <!-- ==================== OPTION 2: TRADITIONAL PANJIKA VIEW ==================== -->
         <section class="view-wrapper" id="panjikaView">
+            <!-- Sub-Mode Switcher: ସୌର ମାସ vs ଚାନ୍ଦ୍ର ମାସ + Info (i) Button -->
+            <div class="panjika-subbar">
+                <div class="panjika-sub-switcher" role="group" aria-label="ପାରମ୍ପରିକ ମାସ ପ୍ରକାର">
+                    <button class="panji-sub-btn active" id="subSolarBtn" data-sub="solar">
+                        <span class="material-icons-round">wb_sunny</span>
+                        <span>ସୌର ମାସ</span>
+                    </button>
+                    <button class="panji-sub-btn" id="subLunarBtn" data-sub="lunar">
+                        <span class="material-icons-round">dark_mode</span>
+                        <span>ଚାନ୍ଦ୍ର ମାସ</span>
+                    </button>
+                </div>
+                <button class="panjika-info-btn" id="panjikaInfoBtn" aria-label="ସୌର ଓ ଚାନ୍ଦ୍ର ମାସ ସୂଚନା" title="ସୌର ମାସ ଓ ଚାନ୍ଦ୍ର ମାସ ବିଷୟରେ ଜାଣନ୍ତୁ">
+                    <span class="material-icons-round">info</span>
+                    <span>ସୂଚନା</span>
+                </button>
+            </div>
+
             <!-- 12 Odia Month Quick Selector Bar (ବୈଶାଖ to ଚୈତ୍ର) -->
             <div class="odia-months-bar" id="odiaMonthsBar"></div>
 
@@ -673,6 +868,36 @@
         </div>
     </div>
 
+    <!-- Info Modal for ସୌର ମାସ & ଚାନ୍ଦ୍ର ମାସ -->
+    <div class="event-sheet-overlay" id="panjikaInfoOverlay">
+        <div class="event-sheet info-sheet">
+            <div class="info-sheet-header">
+                <span class="material-icons-round">info</span>
+                <h2>ସୌର ମାସ ଓ ଚାନ୍ଦ୍ର ମାସ ସୂଚନା</h2>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">
+                    <span class="material-icons-round">wb_sunny</span>
+                    <span>ସୌର ମାସ:</span>
+                </div>
+                <p class="info-card-body">ସୂର୍ଯ୍ୟଙ୍କ ଗତି ଅନୁସାରେ ଗଣନା କରାଯାଉଥିବା ମାସକୁ ସୌର ମାସ କୁହାଯାଏ । ଏହା ଗୋଟିଏ ସଂକ୍ରାନ୍ତିଠାରୁ ପରବର୍ତ୍ତୀ ସଂକ୍ରାନ୍ତିର ପୂର୍ବଦିନ ପର୍ଯ୍ୟନ୍ତ ରହିଥାଏ । ପାରମ୍ପରିକ ଓଡ଼ିଆ ମାସ, ଦିନାଙ୍କ ଓ ନବବର୍ଷ ନିର୍ଦ୍ଧାରଣ ପାଇଁ ଏହା ବ୍ୟବହୃତ ହୁଏ ।</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">
+                    <span class="material-icons-round">dark_mode</span>
+                    <span>ଚାନ୍ଦ୍ର ମାସ:</span>
+                </div>
+                <p class="info-card-body">ଚନ୍ଦ୍ରଙ୍କ ଗତି ଅନୁସାରେ ଗଣନା କରାଯାଉଥିବା ମାସକୁ ଚାନ୍ଦ୍ର ମାସ କୁହାଯାଏ । ଏହା ଗୋଟିଏ ପୂର୍ଣ୍ଣିମାର ପରଦିନଠାରୁ ପରବର୍ତ୍ତୀ ପୂର୍ଣ୍ଣିମା ପର୍ଯ୍ୟନ୍ତ ରହିଥାଏ । ତିଥି, ପର୍ବପର୍ବାଣି, ବ୍ରତ, ଉପବାସ ଓ ଧାର୍ମିକ ଅନୁଷ୍ଠାନ ନିର୍ଦ୍ଧାରଣ ପାଇଁ ଏହା ମୁଖ୍ୟତଃ ବ୍ୟବହୃତ ହୁଏ ।</p>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 2px;">
+                <button class="btn-secondary" onclick="closeInfoModal()">ବନ୍ଦ କରନ୍ତୁ</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- Every-Year Common Festivals (MM-DD) ---
         const COMMON_FESTIVALS = {
@@ -719,11 +944,12 @@
         let currentYear = Math.min(Math.max(now.getFullYear(), MIN_YEAR), MAX_YEAR);
         let currentMonth = now.getMonth();
         let uiMode = localStorage.getItem('calendarUIMode') || 'modern';
+        let panjikaSubMode = localStorage.getItem('panjikaSubMode') || 'solar'; // 'solar' | 'lunar'
 
         // In ପାରମ୍ପରିକ ଶୈଳୀ, Odia calendar year starts from ବୈଶାଖ (idx 0, April of panjiBaseYear)
         // and ends with ଚୈତ୍ର (idx 11, March–April of panjiBaseYear + 1).
         let panjiBaseYear = currentYear;
-        let odiaMonthIdx = 0; // 0 = ବୈଶାଖ .. 8 = ପୌଷ (Dec Y–Jan Y+1), 9 = ମାଘ (Jan–Feb Y+1), 10 = ଫାଲ୍ଗୁନ, 11 = ଚୈତ୍ର
+        let odiaMonthIdx = 0;
 
         const yearCache = {};
         const yearHasPanjika = {};
@@ -737,9 +963,7 @@
             "ଜୁଲାଇ", "ଅଗ", "ସେପ୍ଟେ", "ଅକ୍ଟୋ", "ନଭେ", "ଡିସେ"
         ];
 
-        // 12 Odia Solar Months in chronological order of the Odia Year (ବୈଶାଖ -> ଚୈତ୍ର)
-        // yearOffset: 0 means Sankranti falls in panjiBaseYear (Apr–Dec)
-        // yearOffset: 1 means Sankranti falls in panjiBaseYear + 1 (Jan–Mar: ମାଘ, ଫାଲ୍ଗୁନ, ଚୈତ୍ର)
+        // 12 Odia Months in chronological order of the Odia Year (ବୈଶାଖ -> ଚୈତ୍ର)
         const ODIA_SOLAR_MONTHS = [
             { idx: 0,  name: "ବୈଶାଖ",   startGregMonth: 3,  yearOffset: 0 },
             { idx: 1,  name: "ଜ୍ୟେଷ୍ଠ",   startGregMonth: 4,  yearOffset: 0 },
@@ -772,16 +996,18 @@
         const yearSelect = document.getElementById('yearSelect');
         const optModernBtn = document.getElementById('optModernBtn');
         const optPanjikaBtn = document.getElementById('optPanjikaBtn');
+        const subSolarBtn = document.getElementById('subSolarBtn');
+        const subLunarBtn = document.getElementById('subLunarBtn');
+        const panjikaInfoBtn = document.getElementById('panjikaInfoBtn');
         const modernView = document.getElementById('modernView');
         const panjikaView = document.getElementById('panjikaView');
         const overlay = document.getElementById('eventOverlay');
+        const infoOverlay = document.getElementById('panjikaInfoOverlay');
         const themeIcon = document.getElementById('themeIcon');
         const hoverPopover = document.getElementById('hoverPopover');
         const odiaMonthsBar = document.getElementById('odiaMonthsBar');
 
-        // Sync Panjika state (panjiBaseYear & odiaMonthIdx) from a Gregorian Date
         function syncPanjikaStateFromGregorian(gYear, gMonth, gDay = 16) {
-            // If before the ~14th of the Gregorian month, the active Odia month started in the previous Gregorian month
             let effMonth = gMonth;
             let effYear = gYear;
             if (gDay < 14) {
@@ -793,18 +1019,59 @@
             }
             if (effMonth >= 3) {
                 panjiBaseYear = Math.min(Math.max(effYear, MIN_YEAR), MAX_YEAR);
-                odiaMonthIdx = effMonth - 3; // 0 (ବୈଶାଖ) .. 8 (ପୌଷ)
+                odiaMonthIdx = effMonth - 3;
             } else {
                 panjiBaseYear = Math.min(Math.max(effYear - 1, MIN_YEAR), MAX_YEAR);
-                odiaMonthIdx = effMonth + 9; // 9 (ମାଘ), 10 (ଫାଲ୍ଗୁନ), 11 (ଚୈତ୍ର)
+                odiaMonthIdx = effMonth + 9;
             }
         }
 
-        // Sync Gregorian state (currentYear & currentMonth) from Panjika state
         function syncGregorianFromPanjikaState() {
             const mObj = ODIA_SOLAR_MONTHS[odiaMonthIdx];
             currentYear = Math.min(panjiBaseYear + mObj.yearOffset, MAX_YEAR);
             currentMonth = mObj.startGregMonth;
+        }
+
+        function syncPanjikaStateForExactDate(targetDate) {
+            const gY = targetDate.getFullYear();
+            const gM = targetDate.getMonth();
+            const gD = targetDate.getDate();
+            const dk = formatFullDate(gY, gM, gD);
+
+            syncPanjikaStateFromGregorian(gY, gM, gD);
+
+            if (panjikaSubMode === 'solar') {
+                const info = getDayDataAcrossYears(dk);
+                if (info && info.odiaMonth) {
+                    const matched = ODIA_SOLAR_MONTHS.find(m => m.name === info.odiaMonth);
+                    if (matched) {
+                        odiaMonthIdx = matched.idx;
+                        panjiBaseYear = matched.yearOffset === 1 ? Math.max(gY - 1, MIN_YEAR) : gY;
+                    }
+                }
+            } else {
+                // Check candidate months around estimated panjiBaseYear & odiaMonthIdx to match exact lunar cycle
+                const savedBase = panjiBaseYear;
+                const savedIdx = odiaMonthIdx;
+                const candidates = [
+                    [savedBase, savedIdx],
+                    savedIdx > 0 ? [savedBase, savedIdx - 1] : [Math.max(savedBase - 1, MIN_YEAR), 11],
+                    savedIdx < 11 ? [savedBase, savedIdx + 1] : [Math.min(savedBase + 1, MAX_YEAR), 0]
+                ];
+
+                for (const [candY, candIdx] of candidates) {
+                    panjiBaseYear = candY;
+                    odiaMonthIdx = candIdx;
+                    const ext = extractSingleChandraMonthDays();
+                    if (ext && ext.odiaDays.some(entry => entry.dateKey === dk)) {
+                        syncGregorianFromPanjikaState();
+                        return;
+                    }
+                }
+                panjiBaseYear = savedBase;
+                odiaMonthIdx = savedIdx;
+            }
+            syncGregorianFromPanjikaState();
         }
 
         // --- Init ---
@@ -817,8 +1084,15 @@
             document.getElementById('legendPurnimaMoon').innerHTML = getMoonSVG({ tithi: 'ପୂର୍ଣ୍ଣିମା' }, 13);
             document.getElementById('legendAmavasyaMoon').innerHTML = getMoonSVG({ tithi: 'ଅମାବାସ୍ୟା' }, 13);
 
+            applyPanjikaSubMode(panjikaSubMode, false);
             applyUIMode(uiMode, false);
-            loadRequiredYearsAndRender();
+            loadRequiredYearsAndRender().then(() => {
+                if (uiMode === 'panjika') {
+                    syncPanjikaStateForExactDate(now);
+                    syncDropdowns();
+                    renderAll();
+                }
+            });
 
             document.getElementById('prevMonth').addEventListener('click', () => {
                 if (uiMode === 'panjika') {
@@ -883,22 +1157,41 @@
                 loadRequiredYearsAndRender();
             });
 
-            document.getElementById('todayBtn').addEventListener('click', () => {
+            document.getElementById('todayBtn').addEventListener('click', async () => {
                 const today = new Date();
                 currentYear = Math.min(Math.max(today.getFullYear(), MIN_YEAR), MAX_YEAR);
                 currentMonth = today.getMonth();
                 syncPanjikaStateFromGregorian(currentYear, currentMonth, today.getDate());
-                syncDropdowns();
-                loadRequiredYearsAndRender();
+                await loadRequiredYearsAndRender();
+                if (uiMode === 'panjika') {
+                    syncPanjikaStateForExactDate(today);
+                    syncDropdowns();
+                    renderAll();
+                } else {
+                    syncDropdowns();
+                }
             });
 
             optModernBtn.addEventListener('click', () => applyUIMode('modern', true));
             optPanjikaBtn.addEventListener('click', () => applyUIMode('panjika', true));
             document.getElementById('switchToModernBtn').addEventListener('click', () => applyUIMode('modern', true));
 
+            subSolarBtn.addEventListener('click', () => applyPanjikaSubMode('solar', true));
+            subLunarBtn.addEventListener('click', () => applyPanjikaSubMode('lunar', true));
+            panjikaInfoBtn.addEventListener('click', openInfoModal);
+
             document.getElementById('themeToggle').addEventListener('click', toggleTheme);
             overlay.addEventListener('click', (e) => {
                 if (e.target === overlay) closeModal();
+            });
+            infoOverlay.addEventListener('click', (e) => {
+                if (e.target === infoOverlay) closeInfoModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    closeInfoModal();
+                }
             });
         });
 
@@ -1005,7 +1298,7 @@
             themeIcon.textContent = next === 'light' ? 'light_mode' : 'dark_mode';
         }
 
-        // --- UI Switcher (Hides month dropdown in ପାରମ୍ପରିକ ଶୈଳୀ) ---
+        // --- UI Switcher ---
         function applyUIMode(mode, rerender) {
             uiMode = mode;
             localStorage.setItem('calendarUIMode', mode);
@@ -1014,9 +1307,20 @@
             modernView.classList.toggle('active', mode === 'modern');
             panjikaView.classList.toggle('active', mode === 'panjika');
 
-            // Hide month dropdown in ପାରମ୍ପରିକ ଶୈଳୀ
             monthSelect.style.display = mode === 'panjika' ? 'none' : '';
             syncDropdowns();
+            hideHoverPopover();
+
+            if (rerender) {
+                loadRequiredYearsAndRender();
+            }
+        }
+
+        function applyPanjikaSubMode(subMode, rerender) {
+            panjikaSubMode = subMode;
+            localStorage.setItem('panjikaSubMode', subMode);
+            subSolarBtn.classList.toggle('active', subMode === 'solar');
+            subLunarBtn.classList.toggle('active', subMode === 'lunar');
             hideHoverPopover();
 
             if (rerender) {
@@ -1305,9 +1609,7 @@
             }
         }
 
-        // ================= RENDER OPTION 2: TRADITIONAL PANJIKA STYLE =================
-        // Uses panjiBaseYear + ODIA_SOLAR_MONTHS[odiaMonthIdx] so ବୈଶାଖ..ପୌଷ are in panjiBaseYear
-        // and ମାଘ..ଚୈତ୍ର are in panjiBaseYear + 1
+        // ================= OPTION 2A: SOLAR MONTH EXTRACTION (ସୌର ମାସ) =================
         function extractSingleOdiaMonthDays() {
             const mObj = ODIA_SOLAR_MONTHS[odiaMonthIdx];
             const targetGregYear = panjiBaseYear + mObj.yearOffset;
@@ -1319,7 +1621,6 @@
             let seedDateObj = null;
             let targetOdiaMonth = mObj.name;
 
-            // 1. Find the Sankranti (odiaDate == 1 / "୧") inside targetGregYear & targetGregMonth
             for (let d = 1; d <= lastDay; d++) {
                 const dk = formatFullDate(targetGregYear, targetGregMonth, d);
                 const info = getDayDataAcrossYears(dk);
@@ -1330,7 +1631,6 @@
                 }
             }
 
-            // 2. Fallback: find any day in targetGregMonth matching mObj.name
             if (!seedDateObj) {
                 for (let d = 1; d <= lastDay; d++) {
                     const dk = formatFullDate(targetGregYear, targetGregMonth, d);
@@ -1344,7 +1644,6 @@
 
             if (!seedDateObj) return null;
 
-            // 3. Walk BACKWARDS to day 1 of targetOdiaMonth
             const startDateObj = new Date(seedDateObj);
             for (let back = 0; back < 35; back++) {
                 const prev = new Date(startDateObj);
@@ -1358,7 +1657,6 @@
                 }
             }
 
-            // 4. Walk FORWARDS from startDateObj to collect all days of targetOdiaMonth
             const odiaDays = [];
             const cursor = new Date(startDateObj);
             for (let step = 0; step < 35; step++) {
@@ -1385,19 +1683,155 @@
                 cursor.setDate(cursor.getDate() + 1);
             }
 
-            return odiaDays.length > 0 ? { targetOdiaMonth, odiaDays } : null;
+            return odiaDays.length > 0 ? { targetOdiaMonth, odiaDays, startDayNumber: 1 } : null;
         }
 
+        // ================= OPTION 2B: LUNAR MONTH EXTRACTION (ଚାନ୍ଦ୍ର ମାସ - PURNIMA TO PURNIMA) =================
+        function extractSingleChandraMonthDays() {
+            const mObj = ODIA_SOLAR_MONTHS[odiaMonthIdx];
+            const targetGregYear = panjiBaseYear + mObj.yearOffset;
+            const targetGregMonth = mObj.startGregMonth;
+            const targetOdiaMonth = mObj.name;
+
+            const hasMainYear = yearHasPanjika[targetGregYear];
+            const hasNextYear = yearHasPanjika[targetGregYear + 1];
+            if (!hasMainYear && !(odiaMonthIdx === 8 && hasNextYear)) return null;
+
+            const scanStart = hasMainYear
+                ? new Date(targetGregYear, targetGregMonth, 1)
+                : new Date(targetGregYear + 1, 0, 1);
+
+            let amavasyaSeed = null;
+            let shuklaSeed = null;
+
+            const scanCursor = new Date(scanStart);
+            for (let i = 0; i < 55; i++) {
+                const y = scanCursor.getFullYear();
+                const m = scanCursor.getMonth();
+                const d = scanCursor.getDate();
+                const dk = formatFullDate(y, m, d);
+                const info = getDayDataAcrossYears(dk);
+
+                const nextDate = new Date(y, m, d + 1);
+                const nextDk = formatFullDate(nextDate.getFullYear(), nextDate.getMonth(), nextDate.getDate());
+                const nextInfo = getDayDataAcrossYears(nextDk);
+
+                if (info && info.odiaMonth === targetOdiaMonth) {
+                    if (info.paksha === 'କୃଷ୍ଣପକ୍ଷ' && nextInfo && nextInfo.paksha === 'ଶୁକ୍ଳପକ୍ଷ') {
+                        amavasyaSeed = new Date(y, m, d);
+                        shuklaSeed = nextDate;
+                    }
+                }
+                scanCursor.setDate(scanCursor.getDate() + 1);
+            }
+
+            if (!amavasyaSeed && !shuklaSeed) {
+                const fbCursor = new Date(scanStart);
+                for (let i = 0; i < 55; i++) {
+                    const y = fbCursor.getFullYear();
+                    const m = fbCursor.getMonth();
+                    const d = fbCursor.getDate();
+                    const dk = formatFullDate(y, m, d);
+                    const info = getDayDataAcrossYears(dk);
+                    if (info && info.odiaMonth === targetOdiaMonth && info.paksha) {
+                        if (info.paksha === 'କୃଷ୍ଣପକ୍ଷ') {
+                            amavasyaSeed = new Date(y, m, d);
+                        } else {
+                            shuklaSeed = new Date(y, m, d);
+                        }
+                        break;
+                    }
+                    fbCursor.setDate(fbCursor.getDate() + 1);
+                }
+            }
+
+            if (!amavasyaSeed && !shuklaSeed) return null;
+
+            let startDateObj;
+            if (amavasyaSeed) {
+                startDateObj = new Date(amavasyaSeed);
+            } else {
+                startDateObj = new Date(shuklaSeed);
+                for (let back = 0; back < 20; back++) {
+                    const prev = new Date(startDateObj);
+                    prev.setDate(prev.getDate() - 1);
+                    const prevInfo = getDayDataAcrossYears(formatFullDate(prev.getFullYear(), prev.getMonth(), prev.getDate()));
+                    if (!prevInfo || !prevInfo.paksha) break;
+                    startDateObj = prev;
+                    if (prevInfo.paksha === 'କୃଷ୍ଣପକ୍ଷ') break;
+                }
+            }
+
+            const startCheckInfo = getDayDataAcrossYears(formatFullDate(startDateObj.getFullYear(), startDateObj.getMonth(), startDateObj.getDate()));
+            if (startCheckInfo && startCheckInfo.paksha === 'କୃଷ୍ଣପକ୍ଷ') {
+                for (let back = 0; back < 20; back++) {
+                    const prev = new Date(startDateObj);
+                    prev.setDate(prev.getDate() - 1);
+                    const prevInfo = getDayDataAcrossYears(formatFullDate(prev.getFullYear(), prev.getMonth(), prev.getDate()));
+                    if (prevInfo && prevInfo.paksha === 'କୃଷ୍ଣପକ୍ଷ') {
+                        startDateObj = prev;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            const odiaDays = [];
+            const cursor = new Date(startDateObj);
+            let seenShukla = false;
+
+            for (let step = 0; step < 34; step++) {
+                const y = cursor.getFullYear();
+                const m = cursor.getMonth();
+                const d = cursor.getDate();
+                const dk = formatFullDate(y, m, d);
+                const info = getDayDataAcrossYears(dk);
+
+                if (!info || !info.paksha) break;
+                if (info.paksha === 'ଶୁକ୍ଳପକ୍ଷ') seenShukla = true;
+                if (seenShukla && info.paksha === 'କୃଷ୍ଣପକ୍ଷ') break;
+
+                odiaDays.push({
+                    dateObj: new Date(y, m, d),
+                    year: y,
+                    month: m,
+                    gregDay: d,
+                    dow: cursor.getDay(),
+                    dateKey: dk,
+                    dayData: info
+                });
+                cursor.setDate(cursor.getDate() + 1);
+            }
+
+            if (odiaDays.length === 0) return null;
+
+            const beforeStart = new Date(odiaDays[0].dateObj);
+            beforeStart.setDate(beforeStart.getDate() - 1);
+            const beforeInfo = getDayDataAcrossYears(formatFullDate(beforeStart.getFullYear(), beforeStart.getMonth(), beforeStart.getDate()));
+            let startDayNumber = 1;
+            if (!beforeInfo || !beforeInfo.paksha) {
+                const tIdx = TITHI_INDEX_MAP[(odiaDays[0].dayData.tithi || '').trim()];
+                if (odiaDays[0].dayData.paksha === 'କୃଷ୍ଣପକ୍ଷ' && tIdx) {
+                    startDayNumber = tIdx;
+                } else if (odiaDays[0].dayData.paksha === 'ଶୁକ୍ଳପକ୍ଷ') {
+                    startDayNumber = 15 + (tIdx || 1);
+                }
+            }
+
+            return { targetOdiaMonth, odiaDays, startDayNumber };
+        }
+
+        // ================= RENDER TRADITIONAL PANJIKA (SOLAR OR LUNAR) =================
         function renderPanjikaOption() {
             const unavailableCard = document.getElementById('panjikaUnavailableCard');
             const panjikaFrame = document.getElementById('panjikaFrame');
+            const isLunar = panjikaSubMode === 'lunar';
 
-            // Highlight active Odia month pill in the top bar
             document.querySelectorAll('.odia-m-btn').forEach(btn => {
                 btn.classList.toggle('active', parseInt(btn.dataset.idx, 10) === odiaMonthIdx);
             });
 
-            const extracted = extractSingleOdiaMonthDays();
+            const extracted = isLunar ? extractSingleChandraMonthDays() : extractSingleOdiaMonthDays();
             if (!extracted) {
                 unavailableCard.style.display = 'block';
                 panjikaFrame.style.display = 'none';
@@ -1407,12 +1841,11 @@
             unavailableCard.style.display = 'none';
             panjikaFrame.style.display = 'block';
 
-            const { targetOdiaMonth, odiaDays } = extracted;
+            const { targetOdiaMonth, odiaDays, startDayNumber } = extracted;
             const firstEntry = odiaDays[0];
             const lastEntry = odiaDays[odiaDays.length - 1];
             const today = new Date();
 
-            // In the Odia year starting in panjiBaseYear, Saka year is panjiBaseYear - 78
             const sakaInt = panjiBaseYear - 78;
             const bikramaInt = sakaInt + 135;
             const kalyabdaInt = sakaInt + 3179;
@@ -1420,18 +1853,19 @@
                 ? getOdiaNumerals(firstEntry.year)
                 : `${getOdiaNumerals(firstEntry.year)}–${getOdiaNumerals(lastEntry.year)}`;
 
-            // Gregorian month span subtitle (e.g., ମାଘ · ଜାନୁଆରୀ – ଫେବୃଆରୀ ୨୦୨୭)
             const gregMonthsSpan = firstEntry.month === lastEntry.month
                 ? `${odiaMonths[firstEntry.month]} <span class="odia-num">${khristabdaStr}</span>`
                 : `${odiaMonths[firstEntry.month]} – ${odiaMonths[lastEntry.month]} <span class="odia-num">${khristabdaStr}</span>`;
 
-            // Sankranti & Exact Date Range
-            const sankrantiName = firstEntry.dayData.name || '';
             const startRangeStr = firstEntry.year !== lastEntry.year
                 ? `${getOdiaNumerals(firstEntry.gregDay)} ${odiaMonths[firstEntry.month]} ${getOdiaNumerals(firstEntry.year)}`
                 : `${getOdiaNumerals(firstEntry.gregDay)} ${odiaMonths[firstEntry.month]}`;
             const endRangeStr = `${getOdiaNumerals(lastEntry.gregDay)} ${odiaMonths[lastEntry.month]} ${getOdiaNumerals(lastEntry.year)}`;
-            const sankrantiLine = [sankrantiName, `${startRangeStr} – ${endRangeStr}`].filter(Boolean).join(' · ');
+
+            const rangePrefix = isLunar
+                ? 'ଚାନ୍ଦ୍ର ମାସ (ପୂର୍ଣ୍ଣିମାନ୍ତ)'
+                : (firstEntry.dayData.name || 'ସୌର ମାସ');
+            const sankrantiLine = [rangePrefix, `${startRangeStr} – ${endRangeStr}`].filter(Boolean).join(' · ');
 
             document.getElementById('panjikaSaka').textContent = getOdiaNumerals(sakaInt);
             document.getElementById('panjikaBikrama').textContent = getOdiaNumerals(bikramaInt);
@@ -1439,10 +1873,12 @@
             document.getElementById('panjikaKhristabda').textContent = khristabdaStr;
 
             document.getElementById('panjikaOdiaMonth').textContent = targetOdiaMonth;
-            document.getElementById('panjikaGregSub').innerHTML = `${targetOdiaMonth} · ${gregMonthsSpan}`;
+            document.getElementById('panjikaGregSub').innerHTML =
+                `${targetOdiaMonth} (${isLunar ? 'ଚାନ୍ଦ୍ର' : 'ସୌର'}) · ${gregMonthsSpan}`;
             document.getElementById('panjikaSankrantiRange').textContent = sankrantiLine;
-            document.getElementById('panjikaLegendText').innerHTML =
-                `<strong>ବଡ଼ ଅଙ୍କ</strong> = ${targetOdiaMonth} ମାସର ଗତାଂଶ (ଦିନ); <strong>ଛୋଟ ଅଙ୍କ</strong> = ଇଂରାଜୀ ତାରିଖ`;
+            document.getElementById('panjikaLegendText').innerHTML = isLunar
+                ? `<strong>ବଡ଼ ଅଙ୍କ</strong> = ${targetOdiaMonth} ଚାନ୍ଦ୍ର ମାସର ଦିନ; <strong>ଛୋଟ ଅଙ୍କ</strong> = ଇଂରାଜୀ ତାରିଖ`
+                : `<strong>ବଡ଼ ଅଙ୍କ</strong> = ${targetOdiaMonth} ମାସର ଗତାଂଶ (ଦିନ); <strong>ଛୋଟ ଅଙ୍କ</strong> = ଇଂରାଜୀ ତାରିଖ`;
 
             const sunMilestones = [];
             const parbaItems = [];
@@ -1451,7 +1887,10 @@
             odiaDays.forEach((entry, idx) => {
                 const { dayData, gregDay, month, dateKey } = entry;
                 const parsedOdiaDay = toAsciiInt(dayData.odiaDate);
-                const oNum = !isNaN(parsedOdiaDay) ? parsedOdiaDay : (idx + 1);
+                const oNum = isLunar
+                    ? (startDayNumber + idx)
+                    : (!isNaN(parsedOdiaDay) ? parsedOdiaDay : (idx + 1));
+                entry.displayDayNum = oNum;
 
                 if ([1, 8, 15, 22, 29].includes(oNum) && (dayData.sunrise || dayData.sunset)) {
                     sunMilestones.push({
@@ -1495,7 +1934,7 @@
             const totalWeeks = Math.ceil((firstDow + totalDaysCount) / 7);
             const matrix = document.getElementById('panjikaMatrix');
             matrix.innerHTML = '';
-            matrix.style.gridTemplateColumns = `88px repeat(${totalWeeks}, minmax(88px, 1fr))`;
+            matrix.style.setProperty('--weeks', totalWeeks);
 
             const gridData = Array.from({ length: 7 }, () => Array(totalWeeks).fill(null));
             odiaDays.forEach((entry, idx) => {
@@ -1519,9 +1958,8 @@
                         continue;
                     }
 
-                    const { gregDay, month, year, dateKey, dayData, idx } = entry;
-                    const parsedOdiaDay = toAsciiInt(dayData.odiaDate);
-                    const oNum = !isNaN(parsedOdiaDay) ? parsedOdiaDay : (idx + 1);
+                    const { gregDay, month, year, dateKey, dayData, displayDayNum } = entry;
+                    const oNum = displayDayNum;
 
                     const cleanName = (dayData.name || '').trim();
                     const cleanTithi = (dayData.tithi || '').trim();
@@ -1540,7 +1978,10 @@
 
                     const moonSvgHtml = getMoonSVG(dayData, 14);
                     const bigOdiaNum = getOdiaNumerals(oNum);
-                    const bottomLabel = isFestivalTile ? cleanName : cleanTithi;
+                    const tithiLabel = isLunar && dayData.pakshaShort
+                        ? `${dayData.pakshaShort}· ${cleanTithi}`
+                        : cleanTithi;
+                    const bottomLabel = isFestivalTile ? cleanName : tithiLabel;
 
                     cell.innerHTML = `
                         <div class="p-cell-top">
@@ -1551,7 +1992,8 @@
                         <div class="p-cell-bottom">${bottomLabel}</div>
                     `;
 
-                    attachDayInteractions(cell, dateKey, dayData);
+                    const extraMeta = isLunar ? { chandraMonth: targetOdiaMonth, chandraDay: oNum } : null;
+                    attachDayInteractions(cell, dateKey, dayData, extraMeta);
                     matrix.appendChild(cell);
                 }
             }
@@ -1564,7 +2006,8 @@
                 parbaItems.forEach(item => {
                     const row = document.createElement('div');
                     row.className = 'p-parba-row';
-                    row.addEventListener('click', () => openModal(item.dateKey, item.dayData));
+                    const extraMeta = isLunar ? { chandraMonth: targetOdiaMonth, chandraDay: item.odiaDay } : null;
+                    row.addEventListener('click', () => openModal(item.dateKey, item.dayData, extraMeta));
                     row.innerHTML = `
                         <span class="p-parba-date">${getOdiaNumerals(item.odiaDay)}</span>
                         <span>${item.title}</span>
@@ -1584,16 +2027,16 @@
         }
 
         // ================= DESKTOP HOVER POPOVER & CLICK INTERACTIONS =================
-        function attachDayInteractions(cellEl, dateKey, dayData) {
+        function attachDayInteractions(cellEl, dateKey, dayData, extraMeta = null) {
             cellEl.addEventListener('click', () => {
                 hideHoverPopover();
-                openModal(dateKey, dayData);
+                openModal(dateKey, dayData, extraMeta);
             });
-            cellEl.addEventListener('mouseenter', () => showHoverPopover(cellEl, dateKey, dayData));
+            cellEl.addEventListener('mouseenter', () => showHoverPopover(cellEl, dateKey, dayData, extraMeta));
             cellEl.addEventListener('mouseleave', () => hideHoverPopover());
         }
 
-        function showHoverPopover(anchorEl, dateStr, data) {
+        function showHoverPopover(anchorEl, dateStr, data, extraMeta = null) {
             if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
             const [yStr, mStr, dStr] = dateStr.split('-');
@@ -1610,8 +2053,11 @@
             titleEl.style.color = data.color || 'var(--opt1-primary)';
 
             const subLines = [];
+            if (extraMeta && extraMeta.chandraMonth) {
+                subLines.push(`<div>ଚାନ୍ଦ୍ର ମାସ: <strong>${extraMeta.chandraMonth} <span class="odia-num">${getOdiaNumerals(extraMeta.chandraDay)}</span></strong></div>`);
+            }
             if (data.odiaMonth || data.odiaDate) {
-                subLines.push(`<div>ଓଡ଼ିଆ ତାରିଖ: <strong>${data.odiaMonth || ''} <span class="odia-num">${getOdiaNumerals(data.odiaDate || '')}</span></strong></div>`);
+                subLines.push(`<div>ସୌର ତାରିଖ: <strong>${data.odiaMonth || ''} <span class="odia-num">${getOdiaNumerals(data.odiaDate || '')}</span></strong></div>`);
             }
             if (data.paksha || data.tithi) {
                 subLines.push(`<div>ତିଥି: <strong>${data.paksha ? data.paksha + ' · ' : ''}${data.tithi || ''}</strong></div>`);
@@ -1656,8 +2102,8 @@
             hoverPopover.classList.remove('visible');
         }
 
-        // ================= MODAL =================
-        function openModal(dateStr, data) {
+        // ================= MODALS =================
+        function openModal(dateStr, data, extraMeta = null) {
             const [yStr, mStr, dStr] = dateStr.split('-');
             const y = parseInt(yStr, 10), m = parseInt(mStr, 10) - 1, d = parseInt(dStr, 10);
             const dateObj = new Date(y, m, d);
@@ -1678,10 +2124,12 @@
 
             if (hasPanjika) {
                 panjikaGrid.style.display = 'grid';
-                document.getElementById('modalOdiaDate').innerHTML =
-                    (data.odiaMonth || data.odiaDate)
-                        ? `${data.odiaMonth || ''} <span class="odia-num">${getOdiaNumerals(data.odiaDate || '')}</span>`.trim()
-                        : '—';
+                const solarVal = (data.odiaMonth || data.odiaDate)
+                    ? `${data.odiaMonth || ''} <span class="odia-num">${getOdiaNumerals(data.odiaDate || '')}</span>`.trim()
+                    : '—';
+                document.getElementById('modalOdiaDate').innerHTML = (extraMeta && extraMeta.chandraMonth)
+                    ? `${extraMeta.chandraMonth} <span class="odia-num">${getOdiaNumerals(extraMeta.chandraDay)}</span> (ସୌର: ${solarVal})`
+                    : solarVal;
                 document.getElementById('modalTithi').textContent =
                     (data.paksha || data.tithi) ? `${data.paksha ? data.paksha + ' · ' : ''}${data.tithi || ''}` : '—';
                 document.getElementById('modalNakshatra').textContent = data.nakshatra || '—';
@@ -1697,6 +2145,7 @@
 
             const calDetailsParts = [
                 formatOdiaFullstop(data.ct),
+                extraMeta && extraMeta.chandraMonth ? `ଚାନ୍ଦ୍ର ମାସ: ${extraMeta.chandraMonth} ${getOdiaNumerals(extraMeta.chandraDay)}` : '',
                 data.odiaMonth && data.odiaDate ? `ଓଡ଼ିଆ ତାରିଖ: ${data.odiaMonth} ${getOdiaNumerals(data.odiaDate)}` : '',
                 data.tithi ? `ତିଥି: ${data.paksha ? data.paksha + ' ' : ''}${data.tithi}` : '',
                 data.nakshatra ? `ନକ୍ଷତ୍ର: ${data.nakshatra}` : ''
@@ -1708,6 +2157,15 @@
 
         function closeModal() {
             overlay.classList.remove('active');
+        }
+
+        function openInfoModal() {
+            hideHoverPopover();
+            infoOverlay.classList.add('active');
+        }
+
+        function closeInfoModal() {
+            infoOverlay.classList.remove('active');
         }
 
         function generateGoogleCalendarLink(dateObj, title, desc) {
