@@ -1,5 +1,5 @@
 {
-  "version": 37,
+  "version": 38,
   "banners": [ 
       
 
@@ -11,7 +11,7 @@
   "promo": "no",
   "start": "01-01-2027 00:01",
   "end": "02-01-2027 23:59"
-}
+},
 
     {
       "image": "https://imsbg.github.io/odiabhasa/images/banner/rath-yatra.jpg",
