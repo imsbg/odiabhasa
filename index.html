@@ -2116,7 +2116,16 @@ footer{
           <p><strong>Pin :</strong> 759026</p>
         </div>
         
-        <div class="footer-base"><p>&copy; ୨୦୨୬ ଓଡ଼ିଆ ଭାଷା | ସମସ୍ତ ଅଧିକାର ସୁରକ୍ଷିତ | ସନ୍ଦୀପ୍ ବିଶ୍ବାଳ ଜି ଆପ୍ସ୍</p>
+<div class="footer-base">
+  <p>&copy; <span id="year"></span> ଓଡ଼ିଆ ଭାଷା | ସମସ୍ତ ଅଧିକାର ସୁରକ୍ଷିତ | ସନ୍ଦୀପ୍ ବିଶ୍ବାଳ ଜି ଆପ୍ସ୍</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date()
+    .getFullYear()
+    .toString()
+    .replace(/\d/g, d => "୦୧୨୩୪୫୬୭୮୯"[d]);
+</script>
       <a class="to-top" href="#hero" aria-label="Back to top"><svg class="" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
         </div>
       </div>
